@@ -5,3 +5,9 @@
 - Author: KyryloKuzyk
 - Source: [GitHub repository](https://github.com/KyryloKuzyk/PrimeTween)
 - License: [LICENSE from GitHub repository](https://github.com/KyryloKuzyk/PrimeTween/blob/main/LICENSE)
+
+## Kenney Fish Pack
+
+- Author: Kenney
+- Source: [Kenney's website](https://kenney.nl/assets/fish-pack)
+- License: [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
