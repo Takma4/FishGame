@@ -9,6 +9,7 @@ namespace Fish
     public class BiteZone : MonoBehaviour
     {
         [Header("References")]
+        [SerializeField] private Fish fish;
         [SerializeField] private SpriteRenderer fishSprite;
 
         private bool previousOrientation = false;
@@ -21,8 +22,9 @@ namespace Fish
 
         private void Reset()
         {
-            // Auto-grab the reference if possible.
+            // Auto-grab the references if possible.
             fishSprite = GetComponentInParent<SpriteRenderer>();
+            fish = GetComponentInParent<Fish>();
         }
 
         private void Update()
@@ -58,6 +60,16 @@ namespace Fish
             float newX = -currentX;
 
             transform.localPosition = new(newX, 0f, 0f);
+        }
+
+        private void OnTriggerEnter2D(Collider2D collision)
+        {
+            // See if the bite zone detected a fish.
+            if (collision.TryGetComponent(out Fish fish))
+            {
+                // Attempt to eat said fish.
+                this.fish.Eat(fish);
+            }
         }
     }
 }

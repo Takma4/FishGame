@@ -405,7 +405,7 @@ GameObject:
   m_Component:
   - component: {fileID: 689985194}
   - component: {fileID: 689985197}
-  - component: {fileID: 689985195}
+  - component: {fileID: 689985198}
   m_Layer: 0
   m_Name: Fish Sprite
   m_TagString: Untagged
@@ -429,52 +429,6 @@ Transform:
   - {fileID: 1960504526}
   m_Father: {fileID: 1431783424}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!61 &689985195
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 689985193}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.38, y: 0.25}
-    newSize: {x: 1, y: 1}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 0.38, y: 0.25}
-  m_EdgeRadius: 0
 --- !u!212 &689985197
 SpriteRenderer:
   serializedVersion: 3
@@ -535,33 +489,13 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!1 &864106026
-GameObject:
+--- !u!60 &689985198
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 864106030}
-  - component: {fileID: 864106029}
-  - component: {fileID: 864106028}
-  - component: {fileID: 864106027}
-  - component: {fileID: 864106031}
-  m_Layer: 0
-  m_Name: Enemy Fish
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!61 &864106027
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 864106026}
+  m_GameObject: {fileID: 689985193}
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
@@ -593,14 +527,53 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.16, y: 0.66}
+    oldSize: {x: 0.38, y: 0.25}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.16, y: 0.66}
-  m_EdgeRadius: 0
+  m_Points:
+    m_Paths:
+    - - {x: -0.05865096, y: 0.124991745}
+      - {x: -0.12662458, y: 0.097293794}
+      - {x: -0.19, y: 0.085}
+      - {x: -0.19, y: -0.065}
+      - {x: -0.089999996, y: -0.095}
+      - {x: -0.07, y: -0.044999998}
+      - {x: -0.07, y: -0.024999999}
+      - {x: -0.06, y: -0.085}
+      - {x: -0.04, y: -0.125}
+      - {x: 0.013632156, y: -0.11735691}
+      - {x: 0.056339487, y: -0.07268677}
+      - {x: 0.109541, y: -0.07665526}
+      - {x: 0.17853531, y: -0.04340915}
+      - {x: 0.18253613, y: 0.08045064}
+      - {x: 0.11285289, y: 0.083825156}
+      - {x: 0.09063982, y: 0.12404461}
+    - - {x: 0.049999997, y: 0.055}
+      - {x: 0.04, y: 0.044999998}
+  m_UseDelaunayMesh: 1
+--- !u!1 &864106026
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 864106030}
+  - component: {fileID: 864106029}
+  - component: {fileID: 864106028}
+  - component: {fileID: 864106032}
+  - component: {fileID: 864106031}
+  m_Layer: 0
+  m_Name: Enemy Fish
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
 --- !u!50 &864106028
 Rigidbody2D:
   serializedVersion: 5
@@ -613,7 +586,7 @@ Rigidbody2D:
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
-  m_Mass: 1
+  m_Mass: 10.54
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_GravityScale: 0
@@ -699,7 +672,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 1.6432, y: -0.03809, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -715,7 +688,77 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3f6d1bef70af4da4bba8bdab54aeea76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Fish.Fish
-  scaleLevels: []
+  scaleLevels:
+  - 0.2
+  - 0.7
+  - 1
+  - 1.5
+  - 2
+  defaultScaleLevel: 3
+--- !u!60 &864106032
+PolygonCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 864106026}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 1.16, y: 0.66}
+    newSize: {x: 1, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: 0.58, y: 0.049999997}
+      - {x: 0.35, y: 0.19}
+      - {x: 0.34, y: 0.32999998}
+      - {x: 0.11, y: 0.32999998}
+      - {x: -0.06, y: 0.29999998}
+      - {x: -0.22, y: 0.099999994}
+      - {x: -0.32, y: 0.22999999}
+      - {x: -0.58, y: 0.099999994}
+      - {x: -0.58, y: -0.06}
+      - {x: -0.42999998, y: -0.25}
+      - {x: -0.35, y: -0.22}
+      - {x: -0.12, y: -0.28}
+      - {x: 0.03, y: -0.32999998}
+      - {x: 0.16, y: -0.32999998}
+      - {x: 0.19999999, y: -0.26}
+      - {x: 0.53999996, y: -0.17}
+      - {x: 0.58, y: -0.07}
+  m_UseDelaunayMesh: 1
 --- !u!1 &1067715616
 GameObject:
   m_ObjectHideFlags: 0
@@ -1147,6 +1190,7 @@ MonoBehaviour:
   - 2
   - 3
   - 4
+  defaultScaleLevel: 0
 --- !u!1 &1559428996
 GameObject:
   m_ObjectHideFlags: 0
@@ -1572,6 +1616,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2f89a8d0e46bd1749b83638b66b09521, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Fish.BiteZone
+  fish: {fileID: 1431783427}
   fishSprite: {fileID: 689985197}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

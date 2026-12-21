@@ -10,12 +10,46 @@ namespace Fish
     {
         [Header("Settings")]
         [SerializeField] private List<float> scaleLevels = new();
+        [SerializeField] private int defaultScaleLevel = 0;
 
         private int currentScaleLevel = -1;
 
         private void Awake()
         {
-            SetScaleLevel(0);
+            SetScaleLevel(defaultScaleLevel);
+        }
+
+        /// <summary>
+        /// Method to call when a <see cref="BiteZone"/> enters the collider of another <see cref="Fish"/>.
+        /// </summary>
+        /// <param name="other">The fish to eat.</param>
+        public void Eat(Fish other)
+        {
+            other.GetEaten(this);
+        }
+
+        /// <summary>
+        /// Method to call when this fish gets eaten by another fish.
+        /// </summary>
+        /// <param name="other">The fish attempting to eat this instance.</param>
+        public void GetEaten(Fish other)
+        {
+            if (!CanEat(other, this)) return;
+
+            // Disable the game object. This will change in the future.
+            gameObject.SetActive(false);
+        }
+
+        /// <summary>
+        /// Checks whether or not <paramref name="thisFish"/> can eat <paramref name="thatFish"/>. This is determined
+        /// by the two instances' <see cref="currentScaleLevel"/>. Note that two fish at the same scale level can eat each other.
+        /// </summary>
+        /// <param name="thisFish">The fish attempting to eat another fish.</param>
+        /// <param name="thatFish">The fish on the receiving end.</param>
+        /// <returns>True if <paramref name="thisFish"/> can eat <paramref name="thatFish"/>, false otherwise.</returns>
+        private bool CanEat(Fish thisFish, Fish thatFish)
+        {
+            return thisFish.currentScaleLevel >= thatFish.currentScaleLevel;
         }
 
         /// <summary>
