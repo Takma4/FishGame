@@ -14,14 +14,18 @@ namespace Player
 
         [Header("Settings")]
         [SerializeField] private float moveSpeed = 5f;
+        [SerializeField] private float acceleration = 1f;
         [Tooltip("If checked, the sprite will flip on the X axis on the opposite moving direction.")]
         [SerializeField] private bool flipOrientation = false;
         
         private Vector2 moveInput;
+        private Vector2 moveDirection;
+        private float currentSpeed;
 
         private void Update()
         {
             GetInput();
+            UpdateMoveDirection();
             UpdateSprite();
         }
 
@@ -49,19 +53,34 @@ namespace Player
         }
 
         /// <summary>
-        /// Moves the player towards the <see cref="moveInput"/> direction at <see cref="moveSpeed"/> u/s
+        /// Moves the player towards the <see cref="moveDirection"/> at <see cref="currentSpeed"/> u/s
         /// using its <see cref="rigidbody"/>.
         /// </summary>
         private void Move()
         {
+            // Calculate the acceleration/deceleration.
+            CalculateCurrentSpeed();
+
             // Get the current position of the rigidbody.
             Vector3 currentPosition = rigidbody.position;
 
             // Calculate the next movement vector.
-            Vector3 moveVector = moveSpeed * Time.fixedDeltaTime * moveInput;
+            Vector3 moveVector = currentSpeed * Time.fixedDeltaTime * moveDirection;
 
             // Move the rigidbody.
             rigidbody.MovePosition(currentPosition + moveVector);
+        }
+
+        /// <summary>
+        /// Updates the <see cref="currentSpeed"/> based on the <see cref="moveInput"/> to give it
+        /// an acceleration/deceleration feel.
+        /// </summary>
+        private void CalculateCurrentSpeed()
+        {
+            float targetSpeed = 0f;
+            if (moveInput != Vector2.zero) targetSpeed = moveSpeed;
+
+            currentSpeed = Mathf.SmoothStep(currentSpeed, targetSpeed, Time.fixedDeltaTime * acceleration);
         }
 
         /// <summary>
@@ -82,6 +101,16 @@ namespace Player
             // Update the move vector. Movement input should be normalized to prevent
             // increased speed when moving diagonally.
             moveInput = new Vector2(horizontal, vertical).normalized;
+        }
+
+        /// <summary>
+        /// Updates the <see cref="moveDirection"/> to match the <see cref="moveInput"/>. The difference between
+        /// the two vectors is that <see cref="moveDirection"/> will continue to point at its last direction
+        /// when the player's input zeroes out.
+        /// </summary>
+        private void UpdateMoveDirection()
+        {
+            if (moveInput != Vector2.zero) moveDirection = moveInput;
         }
     }
 }
