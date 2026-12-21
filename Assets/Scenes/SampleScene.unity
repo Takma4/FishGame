@@ -942,6 +942,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player.PlayerMovement
   sprite: {fileID: 689985197}
+  rigidbody: {fileID: 689985196}
   moveSpeed: 5
   flipOrientation: 0
 --- !u!1 &1559428996

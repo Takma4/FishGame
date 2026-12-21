@@ -10,6 +10,7 @@ namespace Player
     {
         [Header("References")]
         [SerializeField] private SpriteRenderer sprite;
+        [SerializeField] private Rigidbody2D rigidbody;
 
         [Header("Settings")]
         [SerializeField] private float moveSpeed = 5f;
@@ -21,8 +22,12 @@ namespace Player
         private void Update()
         {
             GetInput();
-            Move();
             UpdateSprite();
+        }
+
+        private void FixedUpdate()
+        {
+            Move();
         }
 
         /// <summary>
@@ -44,15 +49,19 @@ namespace Player
         }
 
         /// <summary>
-        /// Moves the player towards the <see cref="moveInput"/> direction at <see cref="moveSpeed"/> u/s.
+        /// Moves the player towards the <see cref="moveInput"/> direction at <see cref="moveSpeed"/> u/s
+        /// using its <see cref="rigidbody"/>.
         /// </summary>
         private void Move()
         {
-            // Calculate the next movement vector.
-            Vector3 moveVector = moveSpeed * Time.deltaTime * moveInput;
+            // Get the current position of the rigidbody.
+            Vector3 currentPosition = rigidbody.position;
 
-            // Apply to this transform.
-            transform.position += moveVector;
+            // Calculate the next movement vector.
+            Vector3 moveVector = moveSpeed * Time.fixedDeltaTime * moveInput;
+
+            // Move the rigidbody.
+            rigidbody.MovePosition(currentPosition + moveVector);
         }
 
         /// <summary>
