@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Fish
+namespace FishSystems
 {
     /// <summary>
     /// This component describes the bite zone trigger used to determine if a fish should

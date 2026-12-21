@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Fish
+namespace FishSystems
 {
     /// <summary>
     /// This component describes a fish entity (whether player or enemy) in the game world.
