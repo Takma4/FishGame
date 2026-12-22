@@ -20,6 +20,7 @@ namespace Player
         
         private Vector2 moveInput;
         private Vector2 moveDirection;
+        private Vector2 targetDirection;
         private float currentSpeed;
 
         private void Update()
@@ -104,13 +105,17 @@ namespace Player
         }
 
         /// <summary>
-        /// Updates the <see cref="moveDirection"/> to match the <see cref="moveInput"/>. The difference between
-        /// the two vectors is that <see cref="moveDirection"/> will continue to point at its last direction
-        /// when the player's input zeroes out.
+        /// Updates <see cref="targetDirection"/> to be equal to the <see cref="moveInput"/> if there is some input.
+        /// Then, it moves <see cref="moveDirection"/> towards <see cref="targetDirection"/> over time. As such, this
+        /// method should be called on a per-frame basis.
         /// </summary>
         private void UpdateMoveDirection()
         {
-            if (moveInput != Vector2.zero) moveDirection = moveInput;
+            if (moveInput != Vector2.zero)
+            {
+                targetDirection = moveInput;
+                moveDirection = Vector2.Lerp(moveDirection, targetDirection, Time.deltaTime * acceleration);
+            }
         }
     }
 }
