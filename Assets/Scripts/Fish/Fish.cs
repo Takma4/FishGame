@@ -10,14 +10,24 @@ namespace FishSystems
     public class Fish : MonoBehaviour, IConsumable
     {
         [Header("Settings")]
+        [Tooltip("How much points will the fish prey earn by eating this fish?")]
+        [SerializeField] private int points = 10;
         [SerializeField] private List<float> scaleLevels = new();
+        [SerializeField] private List<int> levelUpPoints = new();
         [SerializeField] private int defaultScaleLevel = 0;
+        [SerializeField] private bool lockScaleLevel = false;
 
         private int currentScaleLevel = -1;
+        private int currentPoints = 0;
 
         private void Awake()
         {
             SetScaleLevel(defaultScaleLevel);
+
+            if (scaleLevels.Count != levelUpPoints.Count)
+            {
+                Debug.LogError($"The element count in Scale Levels and Level Up Points doesn't match for this fish ({name}). Expect errors.");
+            }
         }
 
         /// <summary>
@@ -27,6 +37,9 @@ namespace FishSystems
         public void Eat(Fish other)
         {
             other.GetEaten(this);
+
+            currentPoints += other.points;
+            CheckLevelUp();
         }
 
         /// <summary>
@@ -39,6 +52,25 @@ namespace FishSystems
 
             // Disable the game object. This will change in the future.
             gameObject.SetActive(false);
+        }
+
+        /// <summary>
+        /// Checks whether or not we have enough <see cref="currentPoints"/> to level up and upgrades if
+        /// that is the case.
+        /// </summary>
+        private void CheckLevelUp()
+        {
+            // Don't perform any checks if the scale level os locked.
+            if (lockScaleLevel) return;
+
+            // Grab the points required to level up in the current stage.
+            int pointsToLevelUp = levelUpPoints[currentScaleLevel];
+
+            // If we have enough points, level up.
+            if (currentPoints >= pointsToLevelUp)
+            {
+                SetScaleLevel(currentScaleLevel + 1);
+            }
         }
 
         /// <summary>

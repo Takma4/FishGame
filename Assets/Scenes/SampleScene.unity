@@ -688,13 +688,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3f6d1bef70af4da4bba8bdab54aeea76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Fish.Fish
+  points: 10
   scaleLevels:
   - 0.2
   - 0.7
   - 1
   - 1.5
   - 2
+  levelUpPoints: 0000000000000000000000000000000000000000i
   defaultScaleLevel: 3
+  lockScaleLevel: 1
 --- !u!60 &864106032
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -1184,13 +1187,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3f6d1bef70af4da4bba8bdab54aeea76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Fish.Fish
+  points: 10
   scaleLevels:
   - 1
   - 1.4
   - 2
   - 3
   - 4
+  levelUpPoints: 64000000c8000000900100002003000040060000i
   defaultScaleLevel: 0
+  lockScaleLevel: 0
 --- !u!1 &1559428996
 GameObject:
   m_ObjectHideFlags: 0
