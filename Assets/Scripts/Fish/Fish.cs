@@ -36,22 +36,28 @@ namespace FishSystems
         /// <param name="other">The fish to eat.</param>
         public void Eat(Fish other)
         {
-            other.GetEaten(this);
-
-            currentPoints += other.points;
-            CheckLevelUp();
+            if (other.GetEaten(this))
+            {
+                currentPoints += other.points;
+                CheckLevelUp();
+            }
         }
 
         /// <summary>
         /// Method to call when this fish gets eaten by another fish.
         /// </summary>
         /// <param name="other">The fish attempting to eat this instance.</param>
-        public void GetEaten(Fish other)
+        /// <returns>
+        /// True if the attempt was successful, false otherwise.
+        /// </returns>
+        public bool GetEaten(Fish other)
         {
-            if (!CanEat(other, this)) return;
+            if (!CanEat(other, this)) return false;
 
             // Disable the game object. This will change in the future.
             gameObject.SetActive(false);
+
+            return true;
         }
 
         /// <summary>

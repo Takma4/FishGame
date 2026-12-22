@@ -13,6 +13,6 @@ namespace Interfaces
         /// Implementation of method when this object gets eaten by a <see cref="Fish"/>.
         /// </summary>
         /// <param name="other">The fish attempting to eat this instance.</param>
-        public void GetEaten(Fish other);
+        public bool GetEaten(Fish other);
     }
 }
