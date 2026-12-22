@@ -65,7 +65,7 @@ namespace FishSystems
         private void OnTriggerEnter2D(Collider2D collision)
         {
             // See if the bite zone detected a fish.
-            if (collision.TryGetComponent(out Fish fish))
+            if (collision.attachedRigidbody.TryGetComponent(out Fish fish))
             {
                 // Attempt to eat said fish.
                 this.fish.Eat(fish);
