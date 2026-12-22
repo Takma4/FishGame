@@ -695,7 +695,7 @@ MonoBehaviour:
   - 1
   - 1.5
   - 2
-  levelUpPoints: 0000000000000000000000000000000000000000i
+  levelUpPoints: 
   defaultScaleLevel: 3
   lockScaleLevel: 1
 --- !u!60 &864106032

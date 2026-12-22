@@ -24,7 +24,7 @@ namespace FishSystems
         {
             SetScaleLevel(defaultScaleLevel);
 
-            if (scaleLevels.Count != levelUpPoints.Count)
+            if (!lockScaleLevel && (scaleLevels.Count != levelUpPoints.Count))
             {
                 Debug.LogError($"The element count in Scale Levels and Level Up Points doesn't match for this fish ({name}). Expect errors.");
             }
