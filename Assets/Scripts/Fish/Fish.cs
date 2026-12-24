@@ -45,14 +45,14 @@ namespace FishSystems
         }
 
         /// <summary>
-        /// Method to call when a <see cref="BiteZone"/> enters the collider of another <see cref="Fish"/>.
+        /// Method to call when a <see cref="BiteZone"/> enters the collider of a <see cref="IConsumable"/>.
         /// </summary>
-        /// <param name="other">The fish to eat.</param>
-        public void Eat(Fish other)
+        /// <param name="consumable">The consumable to eat.</param>
+        public void Eat(IConsumable consumable)
         {
-            if (other.GetEaten(this))
+            if (consumable.GetEaten(this))
             {
-                currentPoints += other.points;
+                currentPoints += consumable.GetPoints();
                 CheckLevelUp();
             }
         }
@@ -81,6 +81,12 @@ namespace FishSystems
             });
 
             return true;
+        }
+
+        /// <returns>The amount of points the fish earns by eating this consumable.</returns>
+        public int GetPoints()
+        {
+            return points;
         }
 
         /// <summary>

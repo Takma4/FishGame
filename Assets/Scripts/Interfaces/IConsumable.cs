@@ -14,5 +14,8 @@ namespace Interfaces
         /// </summary>
         /// <param name="other">The fish attempting to eat this instance.</param>
         public bool GetEaten(Fish other);
+
+        /// <returns>The amount of points the fish earns by eating this consumable.</returns>
+        public int GetPoints();
     }
 }
