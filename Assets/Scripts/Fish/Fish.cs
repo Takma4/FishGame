@@ -1,4 +1,5 @@
 using Interfaces;
+using PrimeTween;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -16,6 +17,11 @@ namespace FishSystems
         [SerializeField] private List<int> levelUpPoints = new();
         [SerializeField] private int defaultScaleLevel = 0;
         [SerializeField] private bool lockScaleLevel = false;
+
+        [Header("Consumption")]
+        [SerializeField] private Transform consumptionTargetPoint;
+        [SerializeField] private float consumptionAnimationDuration = 1f;
+        [SerializeField] private Ease consumptionEase = Ease.InOutSine;
 
         private IMovementController movementController;
 
@@ -65,8 +71,14 @@ namespace FishSystems
             // Disable movement when we get eaten.
             movementController?.Disable();
 
-            // Disable the game object. This will change in the future.
-            gameObject.SetActive(false);
+            // Animate the scale and the position and then disable this game object.
+            Tween.Scale(transform, 0f, consumptionAnimationDuration * 0.95f);
+            Tween.Position(transform, other.consumptionTargetPoint.position, 
+                consumptionAnimationDuration, consumptionEase)
+                .OnComplete(() =>
+            {
+                gameObject.SetActive(false);
+            });
 
             return true;
         }
