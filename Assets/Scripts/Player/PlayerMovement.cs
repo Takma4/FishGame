@@ -1,3 +1,4 @@
+using Interfaces;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -6,7 +7,7 @@ namespace Player
     /// <summary>
     /// This component is responsible for moving the player in 2D space.
     /// </summary>
-    public class PlayerMovement : MonoBehaviour
+    public class PlayerMovement : MonoBehaviour, IMovementController
     {
         [Header("References")]
         [SerializeField] private SpriteRenderer sprite;
@@ -22,6 +23,8 @@ namespace Player
         private Vector2 moveDirection;
         private Vector2 targetDirection;
         private float currentSpeed;
+
+        private bool movementPaused = false;
 
         private void Update()
         {
@@ -89,6 +92,13 @@ namespace Player
         /// </summary>
         private void GetInput()
         {
+            // When the movement is paused, input is always zero.
+            if (movementPaused)
+            {
+                moveInput = Vector2.zero;
+                return;
+            }
+
             // Get the horizontal movement direction.
             float horizontal = 0f;
             if (Keyboard.current.aKey.isPressed) horizontal = -1f;
@@ -116,6 +126,24 @@ namespace Player
                 targetDirection = moveInput;
                 moveDirection = Vector2.Lerp(moveDirection, targetDirection, Time.deltaTime * acceleration);
             }
+        }
+
+        /// <summary>
+        /// Enables the movement on this controller. Turns on the physics simulation.
+        /// </summary>
+        public void Enable()
+        {
+            movementPaused = false;
+            rigidbody.simulated = true;
+        }
+
+        /// <summary>
+        /// Disables the movement on this controller. Turns off the physics simulation.
+        /// </summary>
+        public void Disable()
+        {
+            movementPaused = true;
+            rigidbody.simulated = false;
         }
     }
 }

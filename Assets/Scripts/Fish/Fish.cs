@@ -17,6 +17,8 @@ namespace FishSystems
         [SerializeField] private int defaultScaleLevel = 0;
         [SerializeField] private bool lockScaleLevel = false;
 
+        private IMovementController movementController;
+
         private int currentScaleLevel = -1;
         private int currentPoints = 0;
 
@@ -28,6 +30,12 @@ namespace FishSystems
             {
                 Debug.LogError($"The element count in Scale Levels and Level Up Points doesn't match for this fish ({name}). Expect errors.");
             }
+
+            // Attempt to find a movement controller on this game object.
+            movementController = GetComponent<IMovementController>();
+
+            // Enable movement by default.
+            movementController?.Enable();
         }
 
         /// <summary>
@@ -53,6 +61,9 @@ namespace FishSystems
         public bool GetEaten(Fish other)
         {
             if (!CanEat(other, this)) return false;
+
+            // Disable movement when we get eaten.
+            movementController?.Disable();
 
             // Disable the game object. This will change in the future.
             gameObject.SetActive(false);
