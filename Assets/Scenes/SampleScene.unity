@@ -598,6 +598,7 @@ GameObject:
   - component: {fileID: 864106028}
   - component: {fileID: 864106032}
   - component: {fileID: 864106031}
+  - component: {fileID: 864106033}
   m_Layer: 0
   m_Name: Enemy Fish
   m_TagString: Untagged
@@ -797,6 +798,22 @@ PolygonCollider2D:
       - {x: 0.53999996, y: -0.17}
       - {x: 0.58, y: -0.07}
   m_UseDelaunayMesh: 1
+--- !u!114 &864106033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 864106026}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac0247cc7df2863479c2566f425bdc16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Enemies.EnemyMovement
+  rigidbody: {fileID: 864106028}
+  sprite: {fileID: 864106029}
+  moveSpeed: 1.26
+  directionChangeInterval: 2
 --- !u!1 &897389909
 GameObject:
   m_ObjectHideFlags: 0
