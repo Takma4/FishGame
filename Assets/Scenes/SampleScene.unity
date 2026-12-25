@@ -820,7 +820,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 6131710131093558552, guid: 18d67279df1c3ac428a0eb0e8ce08ee0, type: 3}
+  m_Sprite: {fileID: 6131710131093558552, guid: ef31f868099463b4ea849a62e449a744, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -869,7 +869,7 @@ PolygonCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.38, y: 0.25}
+    oldSize: {x: 0.73, y: 0.48}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -877,24 +877,34 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: -0.05865096, y: 0.124991745}
-      - {x: -0.12662458, y: 0.097293794}
-      - {x: -0.19, y: 0.085}
-      - {x: -0.19, y: -0.065}
-      - {x: -0.089999996, y: -0.095}
-      - {x: -0.07, y: -0.044999998}
-      - {x: -0.07, y: -0.024999999}
-      - {x: -0.06, y: -0.085}
-      - {x: -0.04, y: -0.125}
-      - {x: 0.013632156, y: -0.11735691}
-      - {x: 0.056339487, y: -0.07268677}
-      - {x: 0.109541, y: -0.07665526}
-      - {x: 0.17853531, y: -0.04340915}
-      - {x: 0.18253613, y: 0.08045064}
-      - {x: 0.11285289, y: 0.083825156}
-      - {x: 0.09063982, y: 0.12404461}
-    - - {x: 0.049999997, y: 0.055}
-      - {x: 0.04, y: 0.044999998}
+    - - {x: 0.36499998, y: -0.07}
+      - {x: 0.36499998, y: 0.12}
+      - {x: 0.205, y: 0.24}
+      - {x: -0.074999996, y: 0.24}
+      - {x: -0.114999995, y: 0.22}
+      - {x: -0.195, y: 0.17}
+      - {x: -0.325, y: 0.17999999}
+      - {x: -0.36499998, y: 0.089999996}
+      - {x: -0.36499998, y: -0.089999996}
+      - {x: -0.295, y: -0.16}
+      - {x: -0.225, y: -0.14999999}
+      - {x: -0.114999995, y: -0.19}
+      - {x: -0.035, y: -0.24}
+      - {x: 0.035, y: -0.24}
+      - {x: 0.13499999, y: -0.14}
+      - {x: 0.255, y: -0.19}
+      - {x: 0.305, y: -0.14}
+    - - {x: -0.024999999, y: -0.04}
+      - {x: -0.024999999, y: -0.089999996}
+    - - {x: -0.024999999, y: 0.089999996}
+      - {x: -0.035, y: 0.089999996}
+      - {x: -0.035, y: 0.049999997}
+      - {x: -0.024999999, y: 0.049999997}
+    - - {x: 0.065, y: 0.099999994}
+      - {x: 0.074999996, y: 0.11}
+      - {x: 0.155, y: 0.12}
+      - {x: 0.095, y: 0.06}
+      - {x: 0.065, y: 0.06}
   m_UseDelaunayMesh: 1
 --- !u!1 &767211918
 GameObject:
@@ -1411,13 +1421,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Fish.Fish
   points: 10
   scaleLevels:
+  - 0.5
   - 1
   - 1.4
   - 2
   - 3
   - 4
-  levelUpPoints: 64000000c8000000900100002003000040060000i
-  defaultScaleLevel: 0
+  levelUpPoints: 0000000064000000c8000000900100002003000040060000i
+  defaultScaleLevel: 1
   lockScaleLevel: 0
   consumptionTargetPoint: {fileID: 767211919}
   consumptionAnimationDuration: 0.3
@@ -2125,8 +2136,8 @@ Transform:
   m_GameObject: {fileID: 1960504525}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.175, y: 0, z: 0}
-  m_LocalScale: {x: 0.2, y: 0.24, z: 0.2}
+  m_LocalPosition: {x: 0.357, y: 0, z: 0}
+  m_LocalScale: {x: 0.32, y: 0.36, z: 0.2}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 767211919}
@@ -2166,7 +2177,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0.25, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
