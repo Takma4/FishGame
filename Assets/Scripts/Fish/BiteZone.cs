@@ -14,10 +14,9 @@ namespace FishSystems
 
         private bool previousOrientation = false;
 
-        private void Awake()
+        private void Start()
         {
-            // Hold the flip X proprety value at start.
-            previousOrientation = fishSprite.flipX;
+            CheckInitialOrientation();
         }
 
         private void Reset()
@@ -49,6 +48,17 @@ namespace FishSystems
 
             // Update the current value.
             previousOrientation = newOrientation;
+        }
+
+        /// <summary>
+        /// Initial check to correctly place the bite zone at startup.
+        /// </summary>
+        private void CheckInitialOrientation()
+        {
+            // Hold the flip X proprety value at start.
+            previousOrientation = fishSprite.flipX;
+
+            if (previousOrientation) FlipZone();
         }
 
         /// <summary>
