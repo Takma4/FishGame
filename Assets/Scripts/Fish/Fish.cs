@@ -110,14 +110,14 @@ namespace FishSystems
 
         /// <summary>
         /// Checks whether or not <paramref name="thisFish"/> can eat <paramref name="thatFish"/>. This is determined
-        /// by the two instances' <see cref="currentScaleLevel"/>. Note that two fish at the same scale level can eat each other.
+        /// by the two instances' <see cref="currentScaleLevel"/>. Note that two fish at the same scale level cannot eat each other.
         /// </summary>
         /// <param name="thisFish">The fish attempting to eat another fish.</param>
         /// <param name="thatFish">The fish on the receiving end.</param>
         /// <returns>True if <paramref name="thisFish"/> can eat <paramref name="thatFish"/>, false otherwise.</returns>
         public bool CanEat(Fish thisFish, Fish thatFish)
         {
-            return thisFish.currentScaleLevel >= thatFish.currentScaleLevel;
+            return thisFish.currentScaleLevel > thatFish.currentScaleLevel;
         }
 
         /// <summary>
