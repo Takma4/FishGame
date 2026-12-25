@@ -812,8 +812,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemies.EnemyMovement
   rigidbody: {fileID: 864106028}
   sprite: {fileID: 864106029}
+  fish: {fileID: 864106031}
   moveSpeed: 1.26
   directionChangeInterval: 2
+  checkInterval: 3
+  boxSize: {x: 3, y: 3}
+  boxOffset: {x: 0, y: 0}
 --- !u!1 &897389909
 GameObject:
   m_ObjectHideFlags: 0

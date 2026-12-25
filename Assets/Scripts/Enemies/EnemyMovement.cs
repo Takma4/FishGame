@@ -9,17 +9,33 @@ namespace Enemies
     /// </summary>
     public class EnemyMovement : MonoBehaviour, IMovementController
     {
+        public enum MovementState
+        {
+            Targeted, Random
+        }
+
         [Header("References")]
         [SerializeField] private Rigidbody2D rigidbody;
         [SerializeField] private SpriteRenderer sprite;
+        [SerializeField] private Fish fish;
 
         [Header("Settings")]
         [SerializeField] private float moveSpeed = 0.8f;
         [SerializeField] private float directionChangeInterval = 2f;
 
+        [Header("Vision")]
+        [SerializeField] private float checkInterval = 3f;
+        [SerializeField] private Vector2 boxSize = Vector2.one;
+        [SerializeField] private Vector2 boxOffset = Vector2.zero;
+
         private bool movementPaused = false;
+
+        private MovementState currentMovementState = MovementState.Random;
         private Vector2 moveDirection;
         private float directionChangeTimer = 0f;
+        private float perceptionCheckTimer = 0f;
+
+        private Fish targetFish;
 
         private void Awake()
         {
@@ -38,16 +54,10 @@ namespace Enemies
             // Don't do anything if the movement is paused.
             if (movementPaused) return;
 
-            // Tick the timer.
-            directionChangeTimer += Time.deltaTime;
+            UpdatePerceptionCheckTimer();
 
-            // If enough time has passed.
-            if (directionChangeTimer > directionChangeInterval)
-            {
-                // Pick a movement direction and reset the timer.
-                PickNextDirection();
-                directionChangeTimer = 0f;
-            }
+            if (currentMovementState == MovementState.Random) UpdateRandomMovement();
+            else if (currentMovementState == MovementState.Targeted) UpdateTargetedMovement();
         }
 
         private void FixedUpdate()
@@ -63,6 +73,124 @@ namespace Enemies
 
             // Move the rigidbody.
             rigidbody.MovePosition(position + moveVector);
+        }
+
+        /// <summary>
+        /// Updates the <see cref="perceptionCheckTimer"/> and performs a check for target fish
+        /// every <see cref="checkInterval"/> seconds.
+        /// </summary>
+        private void UpdatePerceptionCheckTimer()
+        {
+            perceptionCheckTimer += Time.deltaTime;
+
+            if (perceptionCheckTimer > checkInterval)
+            {
+                CheckForFish();
+
+                perceptionCheckTimer = 0f;
+            }
+        }
+
+        /// <summary>
+        /// Updates the <see cref="moveDirection"/> based on a timer.
+        /// </summary>
+        private void UpdateRandomMovement()
+        {
+            // Tick the timer.
+            directionChangeTimer += Time.deltaTime;
+
+            // If enough time has passed.
+            if (directionChangeTimer > directionChangeInterval)
+            {
+                // Pick a movement direction and reset the timer.
+                PickNextDirection();
+                directionChangeTimer = 0f;
+            }
+        }
+
+        /// <summary>
+        /// Updates the <see cref="moveDirection"/> when we have a target fish to follow.
+        /// </summary>
+        private void UpdateTargetedMovement()
+        {
+            // If there is no target fish, assume we made a mistake and enter random movement mode.
+            if (!targetFish)
+            {
+                currentMovementState = MovementState.Random;
+                return;
+            }
+
+            // Get the direction towards our target.
+            moveDirection = (targetFish.transform.position - transform.position).normalized;
+
+            // Flip the sprite if moving left.
+            sprite.flipX = moveDirection.x < 0;
+        }
+
+        /// <summary>
+        /// Checks in a box for enemy fish. Attempts to find an easy target to follow.
+        /// For that, it ranks fish inside the box zone by accounting for their distance and their growth reward (fish points).
+        /// Then, it changes the <see cref="currentMovementState"/> depending on the result.
+        /// </summary>
+        private void CheckForFish()
+        {
+            // Get all colliders inside the trigger zone. Angle is 0.
+            Collider2D[] hits = Physics2D.OverlapBoxAll(transform.position + (Vector3)boxOffset, boxSize, 0f);
+
+            bool foundAnyFish = false;
+            Fish easiestTarget = null;
+            float highestScore = -1;
+
+            // Loop through each collider.
+            foreach (Collider2D hit in hits)
+            {
+                // If this collider has a Fish component.
+                if (hit.attachedRigidbody.TryGetComponent(out Fish fish))
+                {
+                    // Check if the fish component we obtained is the same as the enemy's fish component.
+                    if (fish != this.fish)
+                    {
+                        // Any fish that is not the enemy's fish means that we have found at least one potential fish target.
+                        foundAnyFish = true;
+
+                        // Prioritize the already existing target fish, if there is one and we found it again.
+                        if (targetFish == fish)
+                        {
+                            easiestTarget = targetFish;
+                            break;
+                        }
+
+                        // Rate the distance of the other fish.
+                        // The bigger the distance, the smaller the score.
+                        // We want the enemy to prioritize closer fish.
+                        float distanceScore = 1f - (Vector2.Distance(transform.position, fish.transform.position) / boxSize.magnitude);
+
+                        // Grab the points of the other fish.
+                        float pointsScore = fish.GetPoints();
+
+                        // Calculate the combined score and compare to the max.
+                        float combined = distanceScore + pointsScore;
+                        if (combined > highestScore)
+                        {
+                            highestScore = combined;
+                            easiestTarget = fish;
+                        }
+                    }
+                }
+            }
+
+            // If we have a target fish, update the state and store the reference.
+            if (foundAnyFish)
+            {
+                targetFish = easiestTarget;
+                currentMovementState = MovementState.Targeted;
+            }
+            // Otherwise, revert to random movement.
+            else
+            {
+                targetFish = null;
+                currentMovementState = MovementState.Random;
+            }
         }
 
         /// <summary>
@@ -94,6 +222,13 @@ namespace Enemies
         {
             movementPaused = true;
             rigidbody.simulated = false;
+        }
+
+        private void OnDrawGizmosSelected()
+        {
+            // Visualize the enemy search radius.
+            Gizmos.color = Color.cyan;
+            Gizmos.DrawWireCube(transform.position + (Vector3)boxOffset, boxSize);
         }
     }
 }
