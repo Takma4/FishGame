@@ -1,5 +1,6 @@
 using Interfaces;
 using PrimeTween;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -8,8 +9,18 @@ namespace FishSystems
     /// <summary>
     /// This component describes a fish entity (whether player or enemy) in the game world.
     /// </summary>
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
     public class Fish : MonoBehaviour, IConsumable
     {
+        /// <summary>
+        /// Static event for when any fish gets eaten.
+        /// </summary>
+        /// <remarks>
+        /// Value 1: The fish that got eaten.
+        /// Value 2: The fish that ate fish 1.
+        /// </remarks>
+        public static event Action<Fish, Fish> OnFishEaten;
+
         [Header("Settings")]
         [Tooltip("How much points will the fish prey earn by eating this fish?")]
         [SerializeField] private int points = 10;
@@ -76,9 +87,12 @@ namespace FishSystems
             Tween.Position(transform, other.consumptionTargetPoint.position, 
                 consumptionAnimationDuration, consumptionEase)
                 .OnComplete(() =>
-            {
-                gameObject.SetActive(false);
-            });
+                {
+                    // Invoke the event.
+                    OnFishEaten?.Invoke(this, other);
+
+                    gameObject.SetActive(false);
+                });
 
             return true;
         }

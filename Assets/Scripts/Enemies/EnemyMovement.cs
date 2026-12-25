@@ -75,6 +75,33 @@ namespace Enemies
             rigidbody.MovePosition(position + moveVector);
         }
 
+        private void OnEnable()
+        {
+            // Listen to events.
+            Fish.OnFishEaten += OnAnyFishEaten;
+        }
+
+        private void OnDisable()
+        {
+            // Clear event listeners.
+            Fish.OnFishEaten -= OnAnyFishEaten;
+        }
+
+        /// <summary>
+        /// Callback for when any fish gets eaten by another fish.
+        /// </summary>
+        /// <param name="victim">The fish that got eaten.</param>
+        /// <param name="prey">The fish that ate <paramref name="victim"/>.</param>
+        private void OnAnyFishEaten(Fish victim, Fish prey)
+        {
+            // If our fish ate the target fish, perfrom a new check to find another potential victim.
+            // This will stop the enemy from jittering in place after it ate its target fish.
+            if (prey == fish && victim == targetFish)
+            {
+                CheckForFish();
+            }
+        }
+
         /// <summary>
         /// Updates the <see cref="perceptionCheckTimer"/> and performs a check for target fish
         /// every <see cref="checkInterval"/> seconds.
