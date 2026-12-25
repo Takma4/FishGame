@@ -115,7 +115,7 @@ namespace FishSystems
         /// <param name="thisFish">The fish attempting to eat another fish.</param>
         /// <param name="thatFish">The fish on the receiving end.</param>
         /// <returns>True if <paramref name="thisFish"/> can eat <paramref name="thatFish"/>, false otherwise.</returns>
-        private bool CanEat(Fish thisFish, Fish thatFish)
+        public bool CanEat(Fish thisFish, Fish thatFish)
         {
             return thisFish.currentScaleLevel >= thatFish.currentScaleLevel;
         }

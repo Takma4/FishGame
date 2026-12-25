@@ -150,6 +150,9 @@ namespace Enemies
                     // Check if the fish component we obtained is the same as the enemy's fish component.
                     if (fish != this.fish)
                     {
+                        // Ignore fish that our instance cannot eat.
+                        if (!fish.CanEat(this.fish, fish)) continue;
+
                         // Any fish that is not the enemy's fish means that we have found at least one potential fish target.
                         foundAnyFish = true;
 
