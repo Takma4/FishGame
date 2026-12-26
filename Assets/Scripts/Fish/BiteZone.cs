@@ -1,3 +1,4 @@
+using Interfaces;
 using UnityEngine;
 
 namespace FishSystems
@@ -74,11 +75,11 @@ namespace FishSystems
 
         private void OnTriggerEnter2D(Collider2D collision)
         {
-            // See if the bite zone detected a fish.
-            if (collision.attachedRigidbody.TryGetComponent(out Fish fish))
+            // See if the bite zone detected a consumable.
+            if (collision.attachedRigidbody.TryGetComponent(out IConsumable consumable))
             {
-                // Attempt to eat said fish.
-                this.fish.Eat(fish);
+                // Attempt to eat said consumable.
+                fish.Eat(consumable);
             }
         }
     }
