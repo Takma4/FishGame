@@ -128,11 +128,20 @@ namespace FishSystems
         /// <summary>
         /// Attempts to raise the <see cref="currentScaleLevel"/> by one and apply it.
         /// </summary>
-        public void LevelUp()
+        /// <param name="updatePoints">Whether or not to update the points before levelling up.</param>
+        public void LevelUp(bool updatePoints = false)
         {
-            SetScaleLevel(currentScaleLevel + 1);
+            // Update points before levelling up, if requested.
+            if (updatePoints) UpdatePoints();
 
-            // Update the points.
+            SetScaleLevel(currentScaleLevel + 1);
+        }
+
+        /// <summary>
+        /// Updates the points to be equal to the level up points of the current level.
+        /// </summary>
+        public void UpdatePoints()
+        {
             currentPoints = levelUpPoints[currentScaleLevel];
         }
 

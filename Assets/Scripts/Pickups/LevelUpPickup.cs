@@ -23,7 +23,8 @@ namespace Pickups
             // Order the prey fish to consume this pickup and then disable it and level up the prey fish.
             other.ConsumeObject(gameObject, () =>
             {
-                other.LevelUp();
+                // Since this is an instant update, we also want to update the points.
+                other.LevelUp(updatePoints: true);
                 gameObject.SetActive(false);
             });
 
