@@ -82,19 +82,22 @@ namespace FishSystems
             // Disable movement when we get eaten.
             movementController?.Disable();
 
-            // Animate the scale and the position and then disable this game object.
-            Tween.Scale(transform, 0f, consumptionAnimationDuration * 0.95f);
-            Tween.Position(transform, other.consumptionTargetPoint.position, 
-                consumptionAnimationDuration, consumptionEase)
-                .OnComplete(() =>
-                {
-                    // Invoke the event.
-                    OnFishEaten?.Invoke(this, other);
-
-                    gameObject.SetActive(false);
-                });
+            // Order the prey fish to consume this fish and then disable this fish and invoke the event.
+            other.ConsumeObject(gameObject, () =>
+            {
+                OnFishEaten?.Invoke(this, other);
+                gameObject.SetActive(false);
+            });
 
             return true;
+        }
+
+        public void ConsumeObject(GameObject obj, Action onComplete)
+        {
+            // Animate the scale and the position and then run the callback.
+            Tween.Scale(obj.transform, 0f, consumptionAnimationDuration * 0.95f);
+            Tween.Position(obj.transform, consumptionTargetPoint.position,
+                consumptionAnimationDuration, consumptionEase).OnComplete(onComplete);
         }
 
         /// <returns>The amount of points the fish earns by eating this consumable.</returns>
@@ -118,7 +121,24 @@ namespace FishSystems
             // If we have enough points, level up.
             if (currentPoints >= pointsToLevelUp)
             {
-                SetScaleLevel(currentScaleLevel + 1);
+                LevelUp();
+            }
+        }
+
+        /// <summary>
+        /// Attempts to raise the <see cref="currentScaleLevel"/> by one and apply it.
+        /// </summary>
+        public void LevelUp()
+        {
+            SetScaleLevel(currentScaleLevel + 1);
+
+            try
+            {
+                currentPoints = levelUpPoints[currentScaleLevel];
+            }
+            catch
+            {
+
             }
         }
 
