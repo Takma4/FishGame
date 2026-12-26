@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 1838075802115306447}
   - component: {fileID: 9217248747751753861}
   - component: {fileID: 2369762276429219172}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Fish Blue
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -244,7 +244,7 @@ GameObject:
   - component: {fileID: 6697107621032103289}
   - component: {fileID: 7695138559696257646}
   - component: {fileID: 508697697964573057}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Bite Zone
   m_TagString: Untagged
   m_Icon: {fileID: 0}

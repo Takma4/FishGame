@@ -748,7 +748,7 @@ GameObject:
   - component: {fileID: 689985194}
   - component: {fileID: 689985197}
   - component: {fileID: 689985198}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Fish Sprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1341,7 +1341,7 @@ GameObject:
   - component: {fileID: 1215747777}
   - component: {fileID: 1215747776}
   - component: {fileID: 1215747775}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Level Up Pickup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2290,7 +2290,7 @@ GameObject:
   - component: {fileID: 1960504526}
   - component: {fileID: 1960504527}
   - component: {fileID: 1960504529}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Bite Zone
   m_TagString: Untagged
   m_Icon: {fileID: 0}

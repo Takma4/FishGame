@@ -42,7 +42,7 @@ GameObject:
   - component: {fileID: 2377645143895330505}
   - component: {fileID: 7176390558916256494}
   - component: {fileID: 3004359641358275796}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Bite Zone
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -139,7 +139,7 @@ GameObject:
   - component: {fileID: 1296250264462136812}
   - component: {fileID: 7745431052700044776}
   - component: {fileID: 1754105417387526534}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Fish Pink
   m_TagString: Untagged
   m_Icon: {fileID: 0}
