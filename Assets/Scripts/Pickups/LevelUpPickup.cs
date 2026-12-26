@@ -1,7 +1,5 @@
 using FishSystems;
 using Player;
-using PrimeTween;
-using UnityEngine;
 
 namespace Pickups
 {
@@ -13,6 +11,9 @@ namespace Pickups
     {
         public override bool GetEaten(Fish other)
         {
+            // Don't allow double-pickups.
+            if (isBeingEaten) return false;
+
             // Check if the fish eating the pickup is the player by checking if there is a PlayerMovement script
             // attached to the same game object as the fish.
             bool isPlayer = other.TryGetComponent(out PlayerMovement playerMovement);
@@ -27,6 +28,9 @@ namespace Pickups
                 other.LevelUp(updatePoints: true);
                 gameObject.SetActive(false);
             });
+
+            // Set the flag to disallow any other predators from getting this pickup.
+            MarkAsEaten();
 
             return true;
         }

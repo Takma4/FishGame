@@ -9,6 +9,8 @@ namespace Pickups
     /// </summary>
     public abstract class PickupBase : MonoBehaviour, IConsumable
     {
+        protected bool isBeingEaten = false;
+
         /// <summary>
         /// Method that gets called when this pickup gets eaten by a fish.
         /// </summary>
@@ -26,6 +28,14 @@ namespace Pickups
         public virtual int GetPoints()
         {
             return 0;
+        }
+
+        /// <summary>
+        /// Marks this pickup as eaten to disallow other fish from grabbing this pickup again.
+        /// </summary>
+        protected void MarkAsEaten()
+        {
+            isBeingEaten = true;
         }
     }
 }
