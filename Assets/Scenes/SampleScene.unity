@@ -356,7 +356,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 186006089}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: World Bounds
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1006,7 +1006,7 @@ GameObject:
   - component: {fileID: 1067715620}
   - component: {fileID: 1067715619}
   - component: {fileID: 1067715618}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Boundary
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1173,7 +1173,7 @@ GameObject:
   - component: {fileID: 1185403946}
   - component: {fileID: 1185403945}
   - component: {fileID: 1185403944}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Boundary (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1788,7 +1788,7 @@ GameObject:
   - component: {fileID: 1559429000}
   - component: {fileID: 1559428999}
   - component: {fileID: 1559428998}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Boundary (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2012,7 +2012,7 @@ GameObject:
   - component: {fileID: 1781063303}
   - component: {fileID: 1781063302}
   - component: {fileID: 1781063301}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Boundary (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
