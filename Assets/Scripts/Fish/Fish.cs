@@ -132,14 +132,8 @@ namespace FishSystems
         {
             SetScaleLevel(currentScaleLevel + 1);
 
-            try
-            {
-                currentPoints = levelUpPoints[currentScaleLevel];
-            }
-            catch
-            {
-
-            }
+            // Update the points.
+            currentPoints = levelUpPoints[currentScaleLevel];
         }
 
         /// <summary>
@@ -178,6 +172,11 @@ namespace FishSystems
         private void SetScaleLevel(int index)
         {
             currentScaleLevel = index;
+            
+            // Clamp the scale level.
+            if (currentScaleLevel < 0) currentScaleLevel = 0;
+            if (currentScaleLevel >= scaleLevels.Count) currentScaleLevel = scaleLevels.Count - 1;
+
             ApplyScaleLevel(currentScaleLevel);
         }
     }
