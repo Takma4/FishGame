@@ -1,3 +1,4 @@
+using UnityEngine;
 using FishSystems;
 using Player;
 
@@ -9,6 +10,9 @@ namespace Pickups
     /// </summary>
     public class LevelUpPickup : PickupBase
     {
+        [SerializeField] private Rigidbody2D rigidbody;
+        [SerializeField] private float moveSpeed = 1f;
+
         public override bool GetEaten(Fish other)
         {
             // Don't allow double-pickups.
@@ -33,6 +37,16 @@ namespace Pickups
             MarkAsEaten();
 
             return true;
+        }
+
+        private void FixedUpdate()
+        {
+            Vector2 movementDirection = Vector2.up;
+            Vector2 movementVector = moveSpeed * Time.fixedDeltaTime * movementDirection;
+
+            Vector2 currentPosition = rigidbody.position;
+
+            rigidbody.MovePosition(currentPosition + movementVector);
         }
     }
 }

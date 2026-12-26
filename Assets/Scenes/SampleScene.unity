@@ -1360,6 +1360,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 16dda05f562d34546bee8428b3ea7bbf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Pickups.LevelUpPickup
+  rigidbody: {fileID: 1215747776}
+  moveSpeed: 1
 --- !u!50 &1215747776
 Rigidbody2D:
   serializedVersion: 5
@@ -1373,9 +1375,9 @@ Rigidbody2D:
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
   m_Mass: 1
-  m_LinearDamping: 0.88
+  m_LinearDamping: 0
   m_AngularDamping: 0.05
-  m_GravityScale: -0.3
+  m_GravityScale: 0
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
