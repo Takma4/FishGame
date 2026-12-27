@@ -17,6 +17,19 @@ MonoBehaviour:
     - {fileID: 4496171509183967087, guid: 8bf3c7a5e63c57b439332c502636466a, type: 3}
     - {fileID: 7745431052700044776, guid: 4103a6c1ff916e34597ab70cc6f39bb5, type: 3}
     weight: 60
+    canSpawnInSchools: 0
+    schoolMinCount: 5
+    schoolMaxCount: 10
+  - prefabs:
+    - {fileID: 4496171509183967087, guid: 8bf3c7a5e63c57b439332c502636466a, type: 3}
+    - {fileID: 7745431052700044776, guid: 4103a6c1ff916e34597ab70cc6f39bb5, type: 3}
+    weight: 10
+    canSpawnInSchools: 1
+    schoolMinCount: 10
+    schoolMaxCount: 20
   - prefabs:
     - {fileID: 9217248747751753861, guid: 1fe842ca055dbfc4d96acc7fb9894307, type: 3}
     weight: 40
+    canSpawnInSchools: 0
+    schoolMinCount: 5
+    schoolMaxCount: 10

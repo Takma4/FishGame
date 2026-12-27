@@ -75,22 +75,48 @@ namespace Game
             float x = leftSide ? leftX : rightX;
             float y = Random.Range(minHeight, maxHeight);
 
-            Fish randomFishPrefab = GetRandomFish();
+            FishSpawnData randomData = GetRandomFish();
 
-            // We got a null prefab - don't do anything.
-            if (!randomFishPrefab) return;
+            // We got null data - don't do anything.
+            if (randomData == null) return;
 
-            Fish newFish = Instantiate(randomFishPrefab);
-            newFish.transform.position = new Vector2(x, y);
+            if (randomData.canSpawnInSchools)
+            {
+                int randomCount = Random.Range(randomData.schoolMinCount, randomData.schoolMaxCount + 1);
+                float xOffset = 1f;
+                float yOffset = 1f;
 
-            spawnedFish.Add(newFish);
+                for (int i = 0; i < randomCount; i++)
+                {
+                    int randomIndex = Random.Range(0, randomData.prefabs.Count);
+                    Fish randomFishPrefab = randomData.prefabs[randomIndex];
+
+                    float randomXOffset = Random.Range(-xOffset, xOffset);
+                    float randomYOffset = Random.Range(-yOffset, yOffset);
+
+                    Fish newFish = Instantiate(randomFishPrefab);
+                    newFish.transform.position = new Vector2(x + randomXOffset, y + randomYOffset);
+
+                    spawnedFish.Add(newFish);
+                }
+            }
+            else
+            {
+                int randomIndex = Random.Range(0, randomData.prefabs.Count);
+                Fish randomFishPrefab = randomData.prefabs[randomIndex];
+
+                Fish newFish = Instantiate(randomFishPrefab);
+                newFish.transform.position = new Vector2(x, y);
+
+                spawnedFish.Add(newFish);
+            }
         }
 
         /// <summary>
-        /// Gets a random fish prefab from the weighted <see cref="fishLevels"/>.
+        /// Gets a random fish spawn data from the weighted <see cref="fishLevels"/>.
         /// </summary>
-        /// <returns>A random fish prefab weighted given the player's current scale level.</returns>
-        private Fish GetRandomFish()
+        /// <returns>A random fish spawn data weighted given the player's current scale level.</returns>
+        private FishSpawnData GetRandomFish()
         {
             // Grab the player's current scale level.
             int playerLevel = playerScaleLevelReadOnly.value;
@@ -121,9 +147,7 @@ namespace Game
 
                 if (randomValue <= 0f)
                 {
-                    // Grab a random prefab from the list of prefabs.
-                    int randomIndex = Random.Range(0, spawnData.prefabs.Count);
-                    return spawnData.prefabs[randomIndex];
+                    return spawnData;
                 }
             }
 

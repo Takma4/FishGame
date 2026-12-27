@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using UnityEngine;
 
 namespace FishSystems
 {
@@ -12,5 +13,10 @@ namespace FishSystems
     {
         public List<Fish> prefabs = new();
         public float weight;
+        
+        [Header("Schools")]
+        public bool canSpawnInSchools = false;
+        public int schoolMinCount = 5;
+        public int schoolMaxCount = 10;
     }
 }
