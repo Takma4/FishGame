@@ -165,25 +165,12 @@ namespace FishSystems
         /// <summary>
         /// Attempts to raise the <see cref="currentScaleLevel"/> by one and apply it.
         /// </summary>
-        /// <param name="updatePoints">Whether or not to update the points before levelling up.</param>
-        public void LevelUp(bool updatePoints = false)
+        public void LevelUp()
         {
-            // Update points before levelling up, if requested.
-            if (updatePoints) UpdatePoints();
-
             SetScaleLevel(currentScaleLevel + 1);
+            currentPoints = 0;
 
-            // If we updated the points before the level up, we need to invoke this event
-            // after the level up.
-            if (updatePoints) OnPointsChanged?.Invoke(currentPoints);
-        }
-
-        /// <summary>
-        /// Updates the points to be equal to the level up points of the current level.
-        /// </summary>
-        public void UpdatePoints()
-        {
-            currentPoints = levelUpPoints[currentScaleLevel];
+            OnPointsChanged?.Invoke(currentPoints);
         }
 
         /// <summary>
