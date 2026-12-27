@@ -1605,6 +1605,8 @@ MonoBehaviour:
   consumptionTargetPoint: {fileID: 767211919}
   consumptionAnimationDuration: 0.3
   consumptionEase: 4
+  scaleAnimationDuration: 0.3
+  scaleAnimationEase: 28
 --- !u!1001 &1462036897
 PrefabInstance:
   m_ObjectHideFlags: 0

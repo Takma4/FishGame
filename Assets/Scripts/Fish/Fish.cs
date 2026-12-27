@@ -34,10 +34,17 @@ namespace FishSystems
         [SerializeField] private float consumptionAnimationDuration = 1f;
         [SerializeField] private Ease consumptionEase = Ease.InOutSine;
 
+        [Header("Scaling Animation")]
+        [SerializeField] private float scaleAnimationDuration = 0.3f;
+        [SerializeField] private Ease scaleAnimationEase = Ease.Linear;
+
         private IMovementController movementController;
 
         private int currentScaleLevel = -1;
         private int currentPoints = 0;
+        private bool hasInitialized = false;
+
+        private Tween scaleTween;
 
         private void Awake()
         {
@@ -53,6 +60,9 @@ namespace FishSystems
 
             // Enable movement by default.
             movementController?.Enable();
+
+            // Set the flag. Used to determine whether or not we should animate a level up.
+            hasInitialized = true;
         }
 
         /// <summary>
@@ -170,8 +180,18 @@ namespace FishSystems
             // Get the scale at index.
             float scale = scaleLevels[index];
 
-            // Apply a uniform scale.
-            transform.localScale = new(scale, scale, scale);
+            // Check if we're applying the scale for the first time.
+            if (hasInitialized)
+            {
+                // If we have initialized, complete any previous scale animations and start a new one.
+                if (scaleTween.isAlive) scaleTween.Complete();
+                scaleTween = Tween.Scale(transform, scale, scaleAnimationDuration, scaleAnimationEase);
+            }
+            else
+            {
+                // If haven't yet completed initialization, apply a uniform scale directly.
+                transform.localScale = new(scale, scale, scale);
+            }
         }
 
         /// <summary>
