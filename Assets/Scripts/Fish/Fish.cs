@@ -43,6 +43,7 @@ namespace FishSystems
         private int currentScaleLevel = -1;
         private int currentPoints = 0;
         private bool hasInitialized = false;
+        private bool isBeingEaten = false;
 
         private Tween scaleTween;
 
@@ -102,7 +103,9 @@ namespace FishSystems
         /// </returns>
         public bool GetEaten(Fish other)
         {
-            if (!CanEat(other, this)) return false;
+            // The other fish either cannot eat us or we're already being eaten.
+            // In either case, the attempt was unsuccessful.
+            if (!CanEat(other, this) || isBeingEaten) return false;
 
             // Disable movement when we get eaten.
             movementController?.Disable();
@@ -113,6 +116,9 @@ namespace FishSystems
                 OnFishEaten?.Invoke(this, other);
                 gameObject.SetActive(false);
             });
+
+            // Set the flag so no more than 1 fish can eat us at the same time.
+            isBeingEaten = true;
 
             return true;
         }
