@@ -46,6 +46,19 @@ namespace FishSystems
 
         private Tween scaleTween;
 
+        /// <summary>
+        /// How many points does this fish need to level up from the current scale level?
+        /// </summary>
+        public int CurrentLevelUpPoints => levelUpPoints[currentScaleLevel];
+
+        /// <summary>
+        /// Event for when the <see cref="currentPoints"/> change.
+        /// </summary>
+        /// <remarks>
+        /// Value is the new points.
+        /// </remarks>
+        public event Action<int> OnPointsChanged;
+
         private void Awake()
         {
             SetScaleLevel(defaultScaleLevel);
@@ -75,6 +88,8 @@ namespace FishSystems
             {
                 currentPoints += consumable.GetPoints();
                 CheckLevelUp();
+
+                OnPointsChanged?.Invoke(currentPoints);
             }
         }
 
@@ -145,6 +160,10 @@ namespace FishSystems
             if (updatePoints) UpdatePoints();
 
             SetScaleLevel(currentScaleLevel + 1);
+
+            // If we updated the points before the level up, we need to invoke this event
+            // after the level up.
+            if (updatePoints) OnPointsChanged?.Invoke(currentPoints);
         }
 
         /// <summary>
