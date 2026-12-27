@@ -14,7 +14,7 @@ TagManager:
   - BiteZone
   - Pickup
   - WorldBound
-  - 
+  - NoBoundsCollision
   - 
   - 
   - 

@@ -213,6 +213,8 @@ MonoBehaviour:
   consumptionTargetPoint: {fileID: 3803014587094198862}
   consumptionAnimationDuration: 0.3
   consumptionEase: 4
+  scaleAnimationDuration: 0.3
+  scaleAnimationEase: 1
 --- !u!114 &2369762276429219172
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -230,6 +232,9 @@ MonoBehaviour:
   fish: {fileID: 9217248747751753861}
   moveSpeed: 1.26
   directionChangeInterval: 2
+  ignoreWorldBoundsLayer: 9
+  normalLayer: 3
+  timeToStartBehaviour: 2
   checkInterval: 3
   boxSize: {x: 3, y: 3}
   boxOffset: {x: 0, y: 0}

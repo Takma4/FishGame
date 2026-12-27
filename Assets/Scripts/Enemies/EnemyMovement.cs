@@ -1,6 +1,7 @@
 using FishSystems;
 using Interfaces;
 using UnityEngine;
+using UnityEngine.U2D;
 
 namespace Enemies
 {
@@ -11,7 +12,7 @@ namespace Enemies
     {
         public enum MovementState
         {
-            Targeted, Random
+            Targeted, Random, Approaching
         }
 
         [Header("References")]
@@ -22,6 +23,10 @@ namespace Enemies
         [Header("Settings")]
         [SerializeField] private float moveSpeed = 0.8f;
         [SerializeField] private float directionChangeInterval = 2f;
+        [SerializeField] private int ignoreWorldBoundsLayer = 9;
+        [SerializeField] private int normalLayer = 3;
+        [Tooltip("The time required to move on from the Approaching state.")]
+        [SerializeField] private float timeToStartBehaviour = 2f;
 
         [Header("Vision")]
         [SerializeField] private float checkInterval = 3f;
@@ -37,8 +42,16 @@ namespace Enemies
 
         private Fish targetFish;
 
+        private float approachingTimer = 0f;
+
         private void Awake()
         {
+            // The fish initially attempts to enter the playing zone.
+            currentMovementState = MovementState.Approaching;
+
+            // Don't bump into world bounds until we're inside the game area.
+            gameObject.layer = ignoreWorldBoundsLayer;
+
             // Pick the first movement direction.
             PickNextDirection();
         }
@@ -58,6 +71,7 @@ namespace Enemies
 
             if (currentMovementState == MovementState.Random) UpdateRandomMovement();
             else if (currentMovementState == MovementState.Targeted) UpdateTargetedMovement();
+            else if (currentMovementState == MovementState.Approaching) UpdateApproachingMovement();
         }
 
         private void FixedUpdate()
@@ -152,6 +166,32 @@ namespace Enemies
 
             // Flip the sprite if moving left.
             sprite.flipX = moveDirection.x < 0;
+        }
+
+        /// <summary>
+        /// Updates the <see cref="moveDirection"/> when the fish gets initialized. It moves towards the playing area.
+        /// </summary>
+        private void UpdateApproachingMovement()
+        {
+            // Approach the playing area. If we're at the left side of the screen, move right and vice versa.
+            float xDir;
+            if (transform.position.x < 0) xDir = 1f;
+            else xDir = -1f;
+
+            moveDirection = new(xDir, 0f);
+
+            // Flip the sprite if moving left.
+            sprite.flipX = xDir < 0f;
+
+            // Tick the timer. When it's over, search for fish and change the fish's layer to stop ignoring world bounds.
+            approachingTimer += Time.deltaTime;
+            if (approachingTimer > timeToStartBehaviour)
+            {
+                CheckForFish();
+                approachingTimer = 0f;
+
+                gameObject.layer = normalLayer;
+            }
         }
 
         /// <summary>

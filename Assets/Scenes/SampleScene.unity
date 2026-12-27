@@ -1055,7 +1055,7 @@ MonoBehaviour:
   minHeight: -4
   maxHeight: 4
   maxFish: 20
-  spawnInterval: 6
+  spawnInterval: 2
 --- !u!1 &1147944439
 GameObject:
   m_ObjectHideFlags: 0
@@ -1819,7 +1819,7 @@ MonoBehaviour:
   - 2
   - 3
   - 4
-  levelUpPoints: 0000000064000000c8000000900100002003000040060000i
+  levelUpPoints: 000000006400000064000000c8000000c80000002c010000i
   defaultScaleLevel: 1
   lockScaleLevel: 0
   consumptionTargetPoint: {fileID: 767211919}
