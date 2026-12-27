@@ -1046,16 +1046,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1adf77c6c77e0ee46a279bc594417c32, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.GameManager
-  fishPrefabs:
-  - {fileID: 9217248747751753861, guid: 1fe842ca055dbfc4d96acc7fb9894307, type: 3}
-  - {fileID: 4496171509183967087, guid: 8bf3c7a5e63c57b439332c502636466a, type: 3}
-  - {fileID: 7745431052700044776, guid: 4103a6c1ff916e34597ab70cc6f39bb5, type: 3}
+  fishLevels:
+  - {fileID: 11400000, guid: 85461af8175af4b4091d23d3595c0c88, type: 2}
+  - {fileID: 11400000, guid: 7dfc374df5200434982f2fa214580793, type: 2}
+  - {fileID: 11400000, guid: 26a2818fe8578cd47ae029d7a81150aa, type: 2}
+  - {fileID: 11400000, guid: 2f91b067b8359d444af021dfd1b50a44, type: 2}
+  - {fileID: 11400000, guid: 3268fb1de3b9b5844a4b93735fb1959c, type: 2}
   leftX: -10
   rightX: 10
   minHeight: -4
   maxHeight: 4
   maxFish: 20
   spawnInterval: 2
+  playerScaleLevelReadOnly: {fileID: 11400000, guid: 7f6321fc1354aa340825ddddc5591e80, type: 2}
 --- !u!1 &1147944439
 GameObject:
   m_ObjectHideFlags: 0
@@ -1827,6 +1830,7 @@ MonoBehaviour:
   consumptionEase: 4
   scaleAnimationDuration: 0.3
   scaleAnimationEase: 28
+  playerScaleLevelReadAndWrite: {fileID: 11400000, guid: 7f6321fc1354aa340825ddddc5591e80, type: 2}
 --- !u!1 &1559428996
 GameObject:
   m_ObjectHideFlags: 0

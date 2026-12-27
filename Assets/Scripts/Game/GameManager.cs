@@ -1,4 +1,5 @@
 using FishSystems;
+using Globals;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -10,7 +11,7 @@ namespace Game
     public class GameManager : MonoBehaviour
     {
         [Header("References")]
-        [SerializeField] private List<Fish> fishPrefabs = new();
+        [SerializeField] private List<FishSpawnLevel> fishLevels = new();
 
         [Header("Spawn Zones")]
         [SerializeField] private float leftX = -10f;
@@ -21,6 +22,10 @@ namespace Game
         [Header("Settings")]
         [SerializeField] private int maxFish = 20;
         [SerializeField] private float spawnInterval = 6f;
+
+        [Header("Global Vars")]
+        [Tooltip("Read Only Global Int")]
+        [SerializeField] private GlobalInt playerScaleLevelReadOnly;
 
         private float spawnTimer = 0f;
 
@@ -70,13 +75,60 @@ namespace Game
             float x = leftSide ? leftX : rightX;
             float y = Random.Range(minHeight, maxHeight);
 
-            int randomIndex = Random.Range(0, fishPrefabs.Count);
-            Fish randomFishPrefab = fishPrefabs[randomIndex];
+            Fish randomFishPrefab = GetRandomFish();
+
+            // We got a null prefab - don't do anything.
+            if (!randomFishPrefab) return;
 
             Fish newFish = Instantiate(randomFishPrefab);
             newFish.transform.position = new Vector2(x, y);
 
             spawnedFish.Add(newFish);
+        }
+
+        /// <summary>
+        /// Gets a random fish prefab from the weighted <see cref="fishLevels"/>.
+        /// </summary>
+        /// <returns>A random fish prefab weighted given the player's current scale level.</returns>
+        private Fish GetRandomFish()
+        {
+            // Grab the player's current scale level.
+            int playerLevel = playerScaleLevelReadOnly.value;
+
+            // If the scale level is invalid, return null.
+            if (playerLevel < 0 || playerLevel >= fishLevels.Count) return null;
+
+            // Get the list of potential fish given the player's current scale level.
+            IReadOnlyList<FishSpawnData> potentialFish = fishLevels[playerLevel].SpawnData;
+
+            // Calculate the total weight.
+            float totalWeight = 0f;
+
+            foreach (FishSpawnData spawnData in potentialFish)
+            {
+                totalWeight += spawnData.weight;
+            }
+
+            // Grab a random value between 0 and the total weight.
+            // The idea is to create "zones" for each level.
+            // For example, a fish with a weight of 70 will get picked
+            // by this algorithm if the random value produced is <= 70.
+            float randomValue = Random.Range(0f, totalWeight);
+
+            foreach (FishSpawnData spawnData in potentialFish)
+            {
+                randomValue -= spawnData.weight;
+
+                if (randomValue <= 0f)
+                {
+                    // Grab a random prefab from the list of prefabs.
+                    int randomIndex = Random.Range(0, spawnData.prefabs.Count);
+                    return spawnData.prefabs[randomIndex];
+                }
+            }
+
+            // Fallback - return nothing.
+            return null;
         }
     }
 }

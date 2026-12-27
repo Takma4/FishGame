@@ -1,3 +1,4 @@
+using Globals;
 using Interfaces;
 using PrimeTween;
 using System;
@@ -37,6 +38,10 @@ namespace FishSystems
         [Header("Scaling Animation")]
         [SerializeField] private float scaleAnimationDuration = 0.3f;
         [SerializeField] private Ease scaleAnimationEase = Ease.Linear;
+
+        [Header("Global Vars")]
+        [Tooltip("Read & Write Global Int - Assign only on the player's fish.")]
+        [SerializeField] private GlobalInt playerScaleLevelReadAndWrite;
 
         private IMovementController movementController;
 
@@ -225,6 +230,9 @@ namespace FishSystems
             if (currentScaleLevel >= scaleLevels.Count) currentScaleLevel = scaleLevels.Count - 1;
 
             ApplyScaleLevel(currentScaleLevel);
+
+            // Set the global var - only if one exists.
+            if (playerScaleLevelReadAndWrite) playerScaleLevelReadAndWrite.value = currentScaleLevel;
         }
     }
 }
