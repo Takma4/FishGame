@@ -123,6 +123,12 @@ namespace FishSystems
             return true;
         }
 
+        /// <summary>
+        /// Scales <paramref name="obj"/> to 0 and moves it towards <see cref="consumptionTargetPoint"/>.
+        /// Once that is done, it calls <paramref name="onComplete"/>.
+        /// </summary>
+        /// <param name="obj">The object to consume.</param>
+        /// <param name="onComplete">The action to execute when the animation ends.</param>
         public void ConsumeObject(GameObject obj, Action onComplete)
         {
             // Animate the scale and the position and then run the callback.
