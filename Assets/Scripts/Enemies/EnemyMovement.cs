@@ -94,9 +94,9 @@ namespace Enemies
         /// <param name="prey">The fish that ate <paramref name="victim"/>.</param>
         private void OnAnyFishEaten(Fish victim, Fish prey)
         {
-            // If our fish ate the target fish, perfrom a new check to find another potential victim.
-            // This will stop the enemy from jittering in place after it ate its target fish.
-            if (prey == fish && victim == targetFish)
+            // If any fish ate the target fish, perfrom a new check to find another potential victim.
+            // This will stop the enemy from jittering in place after its target fish is gone.
+            if (victim == targetFish)
             {
                 CheckForFish();
             }
