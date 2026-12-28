@@ -1,5 +1,7 @@
 using FishSystems;
 using Globals;
+using Player;
+using PrimeTween;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -11,7 +13,10 @@ namespace Game
     public class GameManager : MonoBehaviour
     {
         [Header("References")]
+        [SerializeField] private PlayerMovement player;
         [SerializeField] private List<FishSpawnLevel> fishLevels = new();
+        [SerializeField] private Transform respawnPoint;
+        [SerializeField] private Transform respawnTargetPoint;
 
         [Header("Spawn Zones")]
         [SerializeField] private float leftX = -10f;
@@ -22,6 +27,7 @@ namespace Game
         [Header("Settings")]
         [SerializeField] private int maxFish = 20;
         [SerializeField] private float spawnInterval = 6f;
+        [SerializeField] private float respawnDelay = 1.3f;
 
         [Header("Global Vars")]
         [Tooltip("Read Only Global Int")]
@@ -30,6 +36,13 @@ namespace Game
         private float spawnTimer = 0f;
 
         private List<Fish> spawnedFish = new();
+        private Fish playerFish;
+
+        private void Awake()
+        {
+            // Grab the fish from the player movement script.
+            playerFish = player.GetComponent<Fish>();
+        }
 
         private void OnEnable()
         {
@@ -48,9 +61,24 @@ namespace Game
 
         private void OnAnyFishEaten(Fish victim, Fish prey)
         {
-            Destroy(victim.gameObject);
-
-            spawnedFish.Remove(victim);
+            if (victim == playerFish)
+            {
+                playerFish.transform.position = respawnPoint.position;
+                Tween.Delay(respawnDelay, () =>
+                {
+                    playerFish.Rescale();
+                    playerFish.gameObject.SetActive(true);
+                    Tween.Position(playerFish.transform, respawnTargetPoint.position, 1f, Ease.InOutSine).OnComplete(() =>
+                    {
+                        player.Enable();
+                    });
+                });
+            }
+            else
+            {
+                Destroy(victim.gameObject);
+                spawnedFish.Remove(victim);
+            }
         }
 
         private void TickSpawnTimer()

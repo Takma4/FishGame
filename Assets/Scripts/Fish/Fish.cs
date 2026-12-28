@@ -234,5 +234,13 @@ namespace FishSystems
             // Set the global var - only if one exists.
             if (playerScaleLevelReadAndWrite) playerScaleLevelReadAndWrite.value = currentScaleLevel;
         }
+
+        /// <summary>
+        /// Rescales the fish. Useful if you want to respawn a dead fish.
+        /// </summary>
+        public void Rescale()
+        {
+            SetScaleLevel(currentScaleLevel);
+        }
     }
 }

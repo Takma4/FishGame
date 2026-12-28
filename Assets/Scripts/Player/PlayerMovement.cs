@@ -18,6 +18,8 @@ namespace Player
         [SerializeField] private float acceleration = 1f;
         [Tooltip("If checked, the sprite will flip on the X axis on the opposite moving direction.")]
         [SerializeField] private bool flipOrientation = false;
+        [SerializeField] private int normalLayer = 3;
+        [SerializeField] private int noBoundsCollisionLayer = 9;
         
         private Vector2 moveInput;
         private Vector2 moveDirection;
@@ -135,6 +137,10 @@ namespace Player
         {
             movementPaused = false;
             rigidbody.simulated = true;
+
+            // Set the layer of the player (the collider exists on the sprite)
+            // to enable collisions with the world bounds.
+            sprite.gameObject.layer = normalLayer;
         }
 
         /// <summary>
@@ -144,6 +150,10 @@ namespace Player
         {
             movementPaused = true;
             rigidbody.simulated = false;
+
+            // Set the layer of the player (the collider exists on the sprite)
+            // to avoid collisions with the world bounds.
+            sprite.gameObject.layer = noBoundsCollisionLayer;
         }
     }
 }
