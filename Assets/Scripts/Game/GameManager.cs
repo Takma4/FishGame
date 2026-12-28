@@ -36,12 +36,31 @@ namespace Game
         private float spawnTimer = 0f;
 
         private List<Fish> spawnedFish = new();
+        
+        /// <summary>
+        /// A dictionary mapping a spawned fish to the <see cref="FishSpawnData"/> it was produced from.
+        /// </summary>
+        private Dictionary<Fish, FishSpawnData> fishDataSets = new();
+        
+        /// <summary>
+        /// A dictionary mapping the amount of spawned instances present for each <see cref="FishSpawnData"/>.
+        /// </summary>
+        private Dictionary<FishSpawnData, int> dataSetsCounts = new();
         private Fish playerFish;
 
         private void Awake()
         {
             // Grab the fish from the player movement script.
             playerFish = player.GetComponent<Fish>();
+
+            // Initialize the dictionary by adding a key for every data and setting the count to 0.
+            foreach (FishSpawnLevel level in fishLevels)
+            {
+                foreach (FishSpawnData data in level.SpawnData)
+                {
+                    dataSetsCounts.Add(data, 0);
+                }
+            }
         }
 
         private void OnEnable()
@@ -78,6 +97,11 @@ namespace Game
             {
                 Destroy(victim.gameObject);
                 spawnedFish.Remove(victim);
+
+                FishSpawnData match = fishDataSets[victim];
+                dataSetsCounts[match]--;
+
+                fishDataSets.Remove(victim);
             }
         }
 
@@ -125,7 +149,11 @@ namespace Game
                     Fish newFish = Instantiate(randomFishPrefab);
                     newFish.transform.position = new Vector2(x + randomXOffset, y + randomYOffset);
 
+                    fishDataSets.Add(newFish, randomData);
                     spawnedFish.Add(newFish);
+                    
+                    // Increase the count for this data for each spawned fish in the school.
+                    dataSetsCounts[randomData]++;
                 }
             }
             else
@@ -137,7 +165,13 @@ namespace Game
                 newFish.transform.position = new Vector2(x, y);
 
                 spawnedFish.Add(newFish);
+
+                fishDataSets.Add(newFish, randomData);
+
+                // Increase the count for this data.
+                dataSetsCounts[randomData]++;
             }
+
         }
 
         /// <summary>
@@ -155,32 +189,82 @@ namespace Game
             // Get the list of potential fish given the player's current scale level.
             IReadOnlyList<FishSpawnData> potentialFish = fishLevels[playerLevel].SpawnData;
 
-            // Calculate the total weight.
-            float totalWeight = 0f;
-
-            foreach (FishSpawnData spawnData in potentialFish)
+            // If there aren't any free potential fish we can spawn, also return null.
+            if (!ContainsUsableData(potentialFish))
             {
-                totalWeight += spawnData.weight;
+                print("There aren't any available slots. Skipping spawn.");
+                return null;
             }
 
-            // Grab a random value between 0 and the total weight.
-            // The idea is to create "zones" for each level.
-            // For example, a fish with a weight of 70 will get picked
-            // by this algorithm if the random value produced is <= 70.
-            float randomValue = Random.Range(0f, totalWeight);
-
-            foreach (FishSpawnData spawnData in potentialFish)
+            bool done = false;
+            int iterations = 0;
+            while (!done)
             {
-                randomValue -= spawnData.weight;
+                // Calculate the total weight.
+                float totalWeight = 0f;
 
-                if (randomValue <= 0f)
+                foreach (FishSpawnData spawnData in potentialFish)
                 {
-                    return spawnData;
+                    totalWeight += spawnData.weight;
                 }
+
+                // Grab a random value between 0 and the total weight.
+                // The idea is to create "zones" for each level.
+                // For example, a fish with a weight of 70 will get picked
+                // by this algorithm if the random value produced is <= 70.
+                float randomValue = Random.Range(0f, totalWeight);
+
+                foreach (FishSpawnData spawnData in potentialFish)
+                {
+                    randomValue -= spawnData.weight;
+
+                    if (randomValue <= 0f)
+                    {
+                        if (IsValidSpawnData(spawnData)) return spawnData;
+                        else break;
+                    }
+                }
+
+                // Break out of a potential infinite loop - allow a maximum of n * 2 iterations.
+                iterations++;
+                if (iterations >= potentialFish.Count * 2) done = true;
             }
 
             // Fallback - return nothing.
             return null;
+        }
+
+        /// <summary>
+        /// Checks if there's any instance inside <paramref name="spawnData"/> that either has no limit
+        /// or the spawned fish are under it.
+        /// </summary>
+        /// <param name="spawnData">The list of spawn data.</param>
+        /// <returns>True if there's at least one <see cref="FishSpawnData"/> that either has a negative limit or 
+        /// the <see cref="dataSetsCounts"/> for it is less than its limit. False otherwise.</returns>
+        private bool ContainsUsableData(IReadOnlyList<FishSpawnData> spawnData)
+        {
+            foreach (FishSpawnData data in spawnData)
+            {
+                if (data.limit < 0) return true;
+                if (data.limit >= 0 && dataSetsCounts[data] < data.limit) return true;
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// Checks if we should be spawning fish from the given <paramref name="spawnData"/>.
+        /// </summary>
+        /// <param name="spawnData">The spawn data to check.</param>
+        /// <returns>
+        /// True if the spawn data defines an unlimited spawn rate or if we have 
+        /// space for more fish from this data. False otherwise.
+        /// </returns>
+        private bool IsValidSpawnData(FishSpawnData spawnData)
+        {
+            if (spawnData.limit < 0) return true;
+            
+            return spawnData.limit >= 0 && dataSetsCounts[spawnData] < spawnData.limit;
         }
     }
 }

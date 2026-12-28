@@ -13,6 +13,8 @@ namespace FishSystems
     {
         public List<Fish> prefabs = new();
         public float weight;
+        [Tooltip("How many instances born from this data set are allowed to be present at once? Set to a negative number to bypass.")]
+        public int limit = -1;
         
         [Header("Schools")]
         public bool canSpawnInSchools = false;

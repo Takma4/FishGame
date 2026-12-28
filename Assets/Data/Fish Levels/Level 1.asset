@@ -16,6 +16,7 @@ MonoBehaviour:
   - prefabs:
     - {fileID: 4496171509183967087, guid: 8bf3c7a5e63c57b439332c502636466a, type: 3}
     weight: 7
+    limit: -1
     canSpawnInSchools: 1
     schoolMinCount: 7
     schoolMaxCount: 12
@@ -23,6 +24,7 @@ MonoBehaviour:
     - {fileID: 4496171509183967087, guid: 8bf3c7a5e63c57b439332c502636466a, type: 3}
     - {fileID: 7745431052700044776, guid: 4103a6c1ff916e34597ab70cc6f39bb5, type: 3}
     weight: 60
+    limit: -1
     canSpawnInSchools: 0
     schoolMinCount: 7
     schoolMaxCount: 12
@@ -30,6 +32,7 @@ MonoBehaviour:
     - {fileID: 4496171509183967087, guid: e81b76d49fbe2ff4d93a033b76d11233, type: 3}
     - {fileID: 7745431052700044776, guid: 11fb4f9d3e4c7834183b1cdac1e9eb66, type: 3}
     weight: 15
+    limit: -1
     canSpawnInSchools: 0
     schoolMinCount: 7
     schoolMaxCount: 12
@@ -37,12 +40,14 @@ MonoBehaviour:
     - {fileID: 4496171509183967087, guid: ea3434602b1a03b49942c67d29de3dc5, type: 3}
     - {fileID: 7745431052700044776, guid: 95f826ca678ecbc4a8c20b492e93b1a3, type: 3}
     weight: 9
+    limit: -1
     canSpawnInSchools: 0
     schoolMinCount: 7
     schoolMaxCount: 12
   - prefabs:
     - {fileID: 9217248747751753861, guid: 1fe842ca055dbfc4d96acc7fb9894307, type: 3}
     weight: 7
+    limit: 1
     canSpawnInSchools: 0
     schoolMinCount: 7
     schoolMaxCount: 12
@@ -50,6 +55,7 @@ MonoBehaviour:
     - {fileID: 9217248747751753861, guid: 570707e249ff64e46a3434a5064b75a8, type: 3}
     - {fileID: 1429605051356778551, guid: 7f3397618f4b99e40a8771d30db9798f, type: 3}
     weight: 5
+    limit: 1
     canSpawnInSchools: 0
     schoolMinCount: 7
     schoolMaxCount: 12
