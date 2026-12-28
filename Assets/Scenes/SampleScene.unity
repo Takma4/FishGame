@@ -2667,7 +2667,8 @@ MonoBehaviour:
   - 1
   - 1.4
   - 1.7
-  levelUpPoints: 000000006400000096000000c80000002c010000i
+  - 2
+  levelUpPoints: 000000006400000096000000c80000002c0100005e010000i
   defaultScaleLevel: 1
   lockScaleLevel: 0
   consumptionTargetPoint: {fileID: 767211919}
