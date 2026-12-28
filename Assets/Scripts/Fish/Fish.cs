@@ -242,5 +242,33 @@ namespace FishSystems
         {
             SetScaleLevel(currentScaleLevel);
         }
+
+        /// <summary>
+        /// Reset any flag that may have been set, so the fish acts like it's brand new.
+        /// </summary>
+        public void ResetStatus()
+        {
+            isBeingEaten = false;
+        }
+
+        /// <summary>
+        /// Resets the <see cref="currentPoints"/> to 0, but stays on the same level.
+        /// </summary>
+        public void ResetPoints()
+        {
+            currentPoints = 0;
+            OnPointsChanged?.Invoke(currentPoints);
+        }
+
+        /// <summary>
+        /// Convenience method that calls <see cref="Rescale"/>, <see cref="ResetStatus"/>
+        /// and <see cref="ResetPoints"/> on this <see cref="Fish"/>.
+        /// </summary>
+        public void Respawn()
+        {
+            Rescale();
+            ResetStatus();
+            ResetPoints();
+        }
     }
 }

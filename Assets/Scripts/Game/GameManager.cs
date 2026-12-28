@@ -66,7 +66,7 @@ namespace Game
                 playerFish.transform.position = respawnPoint.position;
                 Tween.Delay(respawnDelay, () =>
                 {
-                    playerFish.Rescale();
+                    playerFish.Respawn();
                     playerFish.gameObject.SetActive(true);
                     Tween.Position(playerFish.transform, respawnTargetPoint.position, 1f, Ease.InOutSine).OnComplete(() =>
                     {
