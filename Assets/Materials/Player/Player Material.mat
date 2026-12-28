@@ -57,7 +57,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Contrast: 0
+    - _Contrast: 3
     - _EnableExternalAlpha: 0
     - _Hue_Degrees: 0
     - _Saturation: 0
