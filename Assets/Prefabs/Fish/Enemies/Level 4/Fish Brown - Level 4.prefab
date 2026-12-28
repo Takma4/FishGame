@@ -241,7 +241,7 @@ MonoBehaviour:
   directionChangeInterval: 2
   ignoreWorldBoundsLayer: 9
   normalLayer: 3
-  timeToStartBehaviour: 2
+  timeToStartBehaviour: 5
   checkInterval: 3
   boxSize: {x: 3, y: 3}
   boxOffset: {x: 0, y: 0}

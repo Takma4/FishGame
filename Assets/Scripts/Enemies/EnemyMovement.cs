@@ -122,6 +122,9 @@ namespace Enemies
         /// </summary>
         private void UpdatePerceptionCheckTimer()
         {
+            // Skip while in the initial state.
+            if (currentMovementState == MovementState.Approaching) return;
+
             perceptionCheckTimer += Time.deltaTime;
 
             if (perceptionCheckTimer > checkInterval)
