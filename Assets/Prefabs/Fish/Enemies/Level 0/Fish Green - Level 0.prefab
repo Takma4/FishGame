@@ -109,7 +109,7 @@ GameObject:
   - component: {fileID: 4496171509183967087}
   - component: {fileID: 9143283811076469923}
   m_Layer: 3
-  m_Name: Fish Green
+  m_Name: Fish Green - Level 0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -292,7 +292,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3f6d1bef70af4da4bba8bdab54aeea76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Fish.Fish
-  points: 10
+  points: 5
   scaleLevels:
   - 0.2
   - 0.7
@@ -307,6 +307,7 @@ MonoBehaviour:
   consumptionEase: 4
   scaleAnimationDuration: 0.3
   scaleAnimationEase: 1
+  playerScaleLevelReadAndWrite: {fileID: 0}
 --- !u!114 &9143283811076469923
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -322,7 +323,7 @@ MonoBehaviour:
   rigidbody: {fileID: 1953160255103982964}
   sprite: {fileID: 7357720175127658927}
   fish: {fileID: 4496171509183967087}
-  moveSpeed: 1.26
+  moveSpeed: 1.5
   directionChangeInterval: 2
   ignoreWorldBoundsLayer: 9
   normalLayer: 3

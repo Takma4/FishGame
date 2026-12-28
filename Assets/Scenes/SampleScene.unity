@@ -1043,8 +1043,8 @@ MonoBehaviour:
   rightX: 10
   minHeight: -4
   maxHeight: 4
-  maxFish: 20
-  spawnInterval: 2
+  maxFish: 50
+  spawnInterval: 1
   playerScaleLevelReadOnly: {fileID: 11400000, guid: 7f6321fc1354aa340825ddddc5591e80, type: 2}
 --- !u!1 &1147944439
 GameObject:
@@ -1808,8 +1808,7 @@ MonoBehaviour:
   - 1
   - 1.4
   - 1.7
-  - 2
-  levelUpPoints: 000000006400000064000000c8000000c80000002c010000i
+  levelUpPoints: 000000006400000096000000c80000002c010000i
   defaultScaleLevel: 1
   lockScaleLevel: 0
   consumptionTargetPoint: {fileID: 767211919}
