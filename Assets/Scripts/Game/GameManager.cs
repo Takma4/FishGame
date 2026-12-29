@@ -39,13 +39,11 @@ namespace Game
         [SerializeField] private float throwBackAnimationDuration = 2f;
         [SerializeField] private Ease throwBackAnimationEase = Ease.InOutBack;
 
-        [Header("Global Vars")]
-        [Tooltip("Read Only Global Int")]
-        [SerializeField] private GlobalInt playerScaleLevelReadOnly;
-
         private float spawnTimer = 0f;
 
         private int currentLives = 0;
+        private int playerScaleLevel;
+        private bool isFinalLevel = false;
 
         private List<Fish> spawnedFish = new();
         
@@ -72,6 +70,9 @@ namespace Game
         {
             // Grab the fish from the player movement script.
             playerFish = player.GetComponent<Fish>();
+
+            // Subscribe to event.
+            playerFish.OnScaleLevelChanged += OnPlayerScaleLevelChanged;
 
             // Initialize the dictionary by adding a key for every data and setting the count to 0.
             foreach (FishSpawnLevel level in fishLevels)
@@ -106,9 +107,26 @@ namespace Game
             Fish.OnFishEaten -= OnAnyFishEaten;
         }
 
+        private void OnDestroy()
+        {
+            // Unsubscribe from event.
+            playerFish.OnScaleLevelChanged -= OnPlayerScaleLevelChanged;
+        }
+
         private void Update()
         {
             TickSpawnTimer();
+        }
+
+        /// <summary>
+        /// Callback method for when the player's scale level changes.
+        /// </summary>
+        /// <param name="level">The new scale level.</param>
+        private void OnPlayerScaleLevelChanged(int level)
+        {
+            playerScaleLevel = level;
+
+            isFinalLevel = playerScaleLevel >= fishLevels.Count;
         }
 
         /// <summary>
@@ -173,6 +191,12 @@ namespace Game
                 // Remove the key-value pair for this fish. This dictionary holds data for active fish
                 // and since this fish is no longer in play, we should remove it.
                 fishDataSets.Remove(victim);
+
+                // Check if the player has won.
+                if (isFinalLevel && spawnedFish.Count <= 0)
+                {
+                    print("Game Over! You won!");
+                }
             }
         }
 
@@ -278,14 +302,11 @@ namespace Game
         /// <returns>A random fish spawn data weighted given the player's current scale level.</returns>
         private FishSpawnData GetRandomFish()
         {
-            // Grab the player's current scale level.
-            int playerLevel = playerScaleLevelReadOnly.value;
-
             // If the scale level is invalid, return null.
-            if (playerLevel < 0 || playerLevel >= fishLevels.Count) return null;
+            if (playerScaleLevel < 0 || playerScaleLevel >= fishLevels.Count) return null;
 
             // Get the list of potential fish given the player's current scale level.
-            IReadOnlyList<FishSpawnData> potentialFish = fishLevels[playerLevel].SpawnData;
+            IReadOnlyList<FishSpawnData> potentialFish = fishLevels[playerScaleLevel].SpawnData;
 
             // If there aren't any free potential fish we can spawn, also return null.
             if (!ContainsUsableData(potentialFish))

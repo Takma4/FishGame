@@ -75,6 +75,14 @@ namespace FishSystems
         /// </remarks>
         public event Action<int> OnPointsChanged;
 
+        /// <summary>
+        /// Event for when the <see cref="currentScaleLevel"/> changes.
+        /// </summary>
+        /// <remarks>
+        /// Value is the new level.
+        /// </remarks>
+        public event Action<int> OnScaleLevelChanged;
+
         private void Awake()
         {
             SetScaleLevel(defaultScaleLevel);
@@ -92,6 +100,13 @@ namespace FishSystems
 
             // Set the flag. Used to determine whether or not we should animate a level up.
             hasInitialized = true;
+        }
+
+        private void Start()
+        {
+            // Invoke at Start() to give other scripts the time to subscribe to this
+            // event and still receive the initial callback.
+            OnScaleLevelChanged?.Invoke(currentScaleLevel);
         }
 
         /// <summary>
@@ -186,6 +201,7 @@ namespace FishSystems
             currentPoints = 0;
 
             OnPointsChanged?.Invoke(currentPoints);
+            OnScaleLevelChanged?.Invoke(currentScaleLevel);
         }
 
         /// <summary>
