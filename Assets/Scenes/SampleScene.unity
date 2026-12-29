@@ -1894,6 +1894,8 @@ MonoBehaviour:
   maxFish: 50
   spawnInterval: 1
   respawnDelay: 1.3
+  throwBackAnimationDuration: 2
+  throwBackAnimationEase: 12
   playerScaleLevelReadOnly: {fileID: 11400000, guid: 7f6321fc1354aa340825ddddc5591e80, type: 2}
 --- !u!1 &1147944439
 GameObject:

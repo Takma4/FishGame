@@ -28,6 +28,8 @@ namespace Game
         [SerializeField] private int maxFish = 20;
         [SerializeField] private float spawnInterval = 6f;
         [SerializeField] private float respawnDelay = 1.3f;
+        [SerializeField] private float throwBackAnimationDuration = 2f;
+        [SerializeField] private Ease throwBackAnimationEase = Ease.InOutBack;
 
         [Header("Global Vars")]
         [Tooltip("Read Only Global Int")]
@@ -87,10 +89,11 @@ namespace Game
                 {
                     playerFish.Respawn();
                     playerFish.gameObject.SetActive(true);
-                    Tween.Position(playerFish.transform, respawnTargetPoint.position, 1f, Ease.InOutSine).OnComplete(() =>
-                    {
-                        player.Enable();
-                    });
+                    Tween.Position(playerFish.transform, 
+                        respawnTargetPoint.position, throwBackAnimationDuration, throwBackAnimationEase).OnComplete(() =>
+                        {
+                            player.Enable();
+                        });
                 });
             }
             else
