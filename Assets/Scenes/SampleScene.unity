@@ -1008,7 +1008,7 @@ MonoBehaviour:
   m_Intensity: 0.55
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 059ba1e6i
+  m_ApplyToSortingLayers: 059ba1e64d718ceai
   m_LightCookieSprite: {fileID: 0}
   m_Material: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
@@ -1260,7 +1260,7 @@ MonoBehaviour:
   m_Intensity: 0.67
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 00000000059ba1e6i
+  m_ApplyToSortingLayers: 00000000059ba1e64d718ceai
   m_LightCookieSprite: {fileID: 0}
   m_Material: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}

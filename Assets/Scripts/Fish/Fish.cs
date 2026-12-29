@@ -58,6 +58,16 @@ namespace FishSystems
         public int CurrentLevelUpPoints => levelUpPoints[currentScaleLevel];
 
         /// <summary>
+        /// The current scale level of the fish.
+        /// </summary>
+        public int CurrentScaleLevel => currentScaleLevel;
+
+        /// <summary>
+        /// A constant scale leveled fish can never grow in size.
+        /// </summary>
+        public bool IsScaleConstant => lockScaleLevel;
+
+        /// <summary>
         /// Event for when the <see cref="currentPoints"/> change.
         /// </summary>
         /// <remarks>
