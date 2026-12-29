@@ -2,14 +2,17 @@ using FishSystems;
 using Globals;
 using Player;
 using PrimeTween;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace Game
 {
     /// <summary>
     /// This component manages the flow of the game and spawns fish.
     /// </summary>
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
     public class GameManager : MonoBehaviour
     {
         [Header("References")]
@@ -24,10 +27,15 @@ namespace Game
         [SerializeField] private float minHeight = -4f;
         [SerializeField] private float maxHeight = 4f;
 
-        [Header("Settings")]
+        [Header("Spawning")]
         [SerializeField] private int maxFish = 20;
         [SerializeField] private float spawnInterval = 6f;
         [SerializeField] private float respawnDelay = 1.3f;
+
+        [Header("Lives")]
+        [SerializeField] private int startingLives = 3;
+
+        [Header("Player Respawning")]
         [SerializeField] private float throwBackAnimationDuration = 2f;
         [SerializeField] private Ease throwBackAnimationEase = Ease.InOutBack;
 
@@ -36,6 +44,8 @@ namespace Game
         [SerializeField] private GlobalInt playerScaleLevelReadOnly;
 
         private float spawnTimer = 0f;
+
+        private int currentLives = 0;
 
         private List<Fish> spawnedFish = new();
         
@@ -50,6 +60,14 @@ namespace Game
         private Dictionary<FishSpawnData, int> dataSetsCounts = new();
         private Fish playerFish;
 
+        /// <summary>
+        /// Static event for when the player's lives amount changes.
+        /// </summary>
+        /// <remarks>
+        /// Value is the new lives count.
+        /// </remarks>
+        public static Action<int> OnLivesChanged;
+
         private void Awake()
         {
             // Grab the fish from the player movement script.
@@ -63,6 +81,17 @@ namespace Game
                     dataSetsCounts.Add(data, 0);
                 }
             }
+
+            // Initialize the player's lives.
+            currentLives = startingLives;
+        }
+
+        private void Start()
+        {
+            // Invoke the event on Start() instead of Awake()
+            // so that other scripts can subscribe on their Awake() and still
+            // receive the callback.
+            OnLivesChanged?.Invoke(currentLives);
         }
 
         private void OnEnable()
@@ -94,22 +123,40 @@ namespace Game
             {
                 // Reset the player's position.
                 playerFish.transform.position = respawnPoint.position;
-                
-                // Wait a few seconds.
-                Tween.Delay(respawnDelay, () =>
-                {
-                    // Reset the state of the player's fish.
-                    playerFish.Respawn();
-                    playerFish.gameObject.SetActive(true);
 
-                    // Animate towards the playing area.
-                    Tween.Position(playerFish.transform, 
-                        respawnTargetPoint.position, throwBackAnimationDuration, throwBackAnimationEase).OnComplete(() =>
-                        {
-                            // When the animation completes, enable the player's movement.
-                            player.Enable();
-                        });
-                });
+                // Remove one life.
+                currentLives--;
+
+                // If we have no more lives.
+                if (currentLives < 0)
+                {
+                    // Clamp the lives to 0. The FishUI script would display a negative number otherwise.
+                    currentLives = 0;
+
+                    // Move into endgame.
+                    print("Game Over!");
+                }
+                // Otherwise, respawn the player.
+                else
+                {
+                    // Wait a few seconds.
+                    Tween.Delay(respawnDelay, () =>
+                    {
+                        // Reset the state of the player's fish.
+                        playerFish.Respawn();
+                        playerFish.gameObject.SetActive(true);
+
+                        // Animate towards the playing area.
+                        Tween.Position(playerFish.transform, 
+                            respawnTargetPoint.position, throwBackAnimationDuration, throwBackAnimationEase).OnComplete(() =>
+                            {
+                                // When the animation completes, enable the player's movement.
+                                player.Enable();
+                            });
+                    });
+                }
+
+                OnLivesChanged?.Invoke(currentLives);
             }
             else
             {

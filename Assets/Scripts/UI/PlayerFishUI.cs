@@ -1,5 +1,7 @@
 using FishSystems;
+using Game;
 using PrimeTween;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -13,6 +15,7 @@ namespace UI
         [Header("References")]
         [SerializeField] private Fish fish;
         [SerializeField] private Slider progressBar;
+        [SerializeField] private TextMeshProUGUI livesText;
 
         [Header("Animation Settings")]
         [SerializeField] private float animationDuration = 1f;
@@ -24,12 +27,14 @@ namespace UI
         {
             // Subscribe to events.
             fish.OnPointsChanged += OnPointsChanged;
+            GameManager.OnLivesChanged += OnLivesChanged;
         }
 
         private void OnDestroy()
         {
-            // Unsubscribe to events.
+            // Unsubscribe from events.
             fish.OnPointsChanged -= OnPointsChanged;
+            GameManager.OnLivesChanged -= OnLivesChanged;
         }
 
         /// <summary>
@@ -46,6 +51,15 @@ namespace UI
 
             // Start a new animation.
             lastAnimation = Tween.UISliderValue(progressBar, percentage, animationDuration, animationEase);
+        }
+
+        /// <summary>
+        /// Callback method for when the player's lives amount changes.
+        /// </summary>
+        /// <param name="lives">The current lives.</param>
+        private void OnLivesChanged(int lives)
+        {
+            livesText.SetText("<u>Lives:</u> x{0}", lives);
         }
     }
 }
