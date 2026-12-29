@@ -67,11 +67,13 @@ namespace Game
 
         private void OnEnable()
         {
+            // Subscribe to event.
             Fish.OnFishEaten += OnAnyFishEaten;
         }
 
         private void OnDisable()
         {
+            // Unsubscribe from event.
             Fish.OnFishEaten -= OnAnyFishEaten;
         }
 
@@ -80,34 +82,56 @@ namespace Game
             TickSpawnTimer();
         }
 
+        /// <summary>
+        /// Callback method for when any fish <paramref name="victim"/> gets eaten by another fish <paramref name="prey"/>.
+        /// </summary>
+        /// <param name="victim">The fish that was eaten.</param>
+        /// <param name="prey">The fish that ate <paramref name="victim"/>.</param>
         private void OnAnyFishEaten(Fish victim, Fish prey)
         {
+            // If the fish that was eaten belongs to the player, respawn.
             if (victim == playerFish)
             {
+                // Reset the player's position.
                 playerFish.transform.position = respawnPoint.position;
+                
+                // Wait a few seconds.
                 Tween.Delay(respawnDelay, () =>
                 {
+                    // Reset the state of the player's fish.
                     playerFish.Respawn();
                     playerFish.gameObject.SetActive(true);
+
+                    // Animate towards the playing area.
                     Tween.Position(playerFish.transform, 
                         respawnTargetPoint.position, throwBackAnimationDuration, throwBackAnimationEase).OnComplete(() =>
                         {
+                            // When the animation completes, enable the player's movement.
                             player.Enable();
                         });
                 });
             }
             else
             {
+                // If it was an enemy fish, destroy it and update the data.
                 Destroy(victim.gameObject);
+                
+                // Remove the soon-to-be-destroyed fish from the spawned list.
                 spawnedFish.Remove(victim);
 
+                // Find the data this fish was spawned from and decrease the current count by one.
                 FishSpawnData match = fishDataSets[victim];
                 dataSetsCounts[match]--;
 
+                // Remove the key-value pair for this fish. This dictionary holds data for active fish
+                // and since this fish is no longer in play, we should remove it.
                 fishDataSets.Remove(victim);
             }
         }
 
+        /// <summary>
+        /// Updates the <see cref="spawnTimer"/> and spawns a fish every <see cref="spawnInterval"/> seconds.
+        /// </summary>
         private void TickSpawnTimer()
         {
             spawnTimer += Time.deltaTime;
@@ -118,6 +142,18 @@ namespace Game
             }
         }
 
+        /// <summary>
+        /// <para>
+        /// Spawns a random fish/fish school. It protects against too many fish existing at once by not spawning any more
+        /// if there are currently more than <see cref="maxFish"/> in the playing area.
+        /// </para>
+        /// 
+        /// <para>
+        /// It uses the defined <see cref="fishLevels"/> to figure which fish are allowed to spawn at this point in the game.
+        /// See <see cref="FishSpawnData"/>, <see cref="FishSpawnLevel"/> and the implementation of <see cref="GetRandomFish"/>
+        /// for more information.
+        /// </para>
+        /// </summary>
         private void SpawnFish()
         {
             // Don't spawn any fish if we're at max.
@@ -135,23 +171,32 @@ namespace Game
             // We got null data - don't do anything.
             if (randomData == null) return;
 
+            // Spawn a school if neccessary.
             if (randomData.canSpawnInSchools)
             {
+                // Get a random count of the generated school count.
                 int randomCount = Random.Range(randomData.schoolMinCount, randomData.schoolMaxCount + 1);
+                
+                // Keep two offsets. We'll spawn each fish with a small random offset
+                // so they don't all spawn on top of each other.
                 float xOffset = 1f;
                 float yOffset = 1f;
 
                 for (int i = 0; i < randomCount; i++)
                 {
+                    // Get a random prefab from the list.
                     int randomIndex = Random.Range(0, randomData.prefabs.Count);
                     Fish randomFishPrefab = randomData.prefabs[randomIndex];
 
+                    // Generate the random offset position.
                     float randomXOffset = Random.Range(-xOffset, xOffset);
                     float randomYOffset = Random.Range(-yOffset, yOffset);
 
+                    // Create the new fish and position it.
                     Fish newFish = Instantiate(randomFishPrefab);
                     newFish.transform.position = new Vector2(x + randomXOffset, y + randomYOffset);
 
+                    // Add the data for each spawned fish in the school.
                     fishDataSets.Add(newFish, randomData);
                     spawnedFish.Add(newFish);
                     
@@ -159,16 +204,19 @@ namespace Game
                     dataSetsCounts[randomData]++;
                 }
             }
+            // Spawn an individual fish.
             else
             {
+                // Get a random prefab from the list.
                 int randomIndex = Random.Range(0, randomData.prefabs.Count);
                 Fish randomFishPrefab = randomData.prefabs[randomIndex];
 
+                // Create the fish and position it.
                 Fish newFish = Instantiate(randomFishPrefab);
                 newFish.transform.position = new Vector2(x, y);
 
+                // Update the data.
                 spawnedFish.Add(newFish);
-
                 fishDataSets.Add(newFish, randomData);
 
                 // Increase the count for this data.
@@ -199,6 +247,7 @@ namespace Game
                 return null;
             }
 
+            // We'll only allow n * 2 iterations until we find a suitable data.
             bool done = false;
             int iterations = 0;
             while (!done)
