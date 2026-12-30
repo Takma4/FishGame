@@ -68,6 +68,11 @@ namespace FishSystems
         public bool IsScaleConstant => lockScaleLevel;
 
         /// <summary>
+        /// The maximum scale level of this fish.
+        /// </summary>
+        public int MaxScaleLevel => scaleLevels.Count - 1;
+
+        /// <summary>
         /// Event for when the <see cref="currentPoints"/> change.
         /// </summary>
         /// <remarks>

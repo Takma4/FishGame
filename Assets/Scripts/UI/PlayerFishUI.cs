@@ -16,6 +16,7 @@ namespace UI
         [SerializeField] private Fish fish;
         [SerializeField] private Slider progressBar;
         [SerializeField] private TextMeshProUGUI livesText;
+        [SerializeField] private TextMeshProUGUI scaleLevelText;
 
         [Header("Animation Settings")]
         [SerializeField] private float animationDuration = 1f;
@@ -27,6 +28,7 @@ namespace UI
         {
             // Subscribe to events.
             fish.OnPointsChanged += OnPointsChanged;
+            fish.OnScaleLevelChanged += OnScaleLevelChanged;
             GameManager.OnLivesChanged += OnLivesChanged;
         }
 
@@ -34,6 +36,7 @@ namespace UI
         {
             // Unsubscribe from events.
             fish.OnPointsChanged -= OnPointsChanged;
+            fish.OnScaleLevelChanged -= OnScaleLevelChanged;
             GameManager.OnLivesChanged -= OnLivesChanged;
         }
 
@@ -60,6 +63,15 @@ namespace UI
         private void OnLivesChanged(int lives)
         {
             livesText.SetText("<u>Lives:</u> x{0}", lives);
+        }
+
+        /// <summary>
+        /// Callback method for when <see cref="fish"/>'s scale level changes.
+        /// </summary>
+        /// <param name="level">The new scale level.</param>
+        private void OnScaleLevelChanged(int level)
+        {
+            scaleLevelText.SetText("{0}/{1}", level, fish.MaxScaleLevel);
         }
     }
 }
