@@ -9,6 +9,11 @@ using Random = UnityEngine.Random;
 
 namespace Game
 {
+    public enum GameResult
+    {
+        Win, OutOfLives
+    }
+
     /// <summary>
     /// This component manages the flow of the game and spawns fish.
     /// </summary>
@@ -64,7 +69,15 @@ namespace Game
         /// <remarks>
         /// Value is the new lives count.
         /// </remarks>
-        public static Action<int> OnLivesChanged;
+        public static event Action<int> OnLivesChanged;
+
+        /// <summary>
+        /// Event that gets invoked when the game is over.
+        /// </summary>
+        /// <remarks>
+        /// Value is the outcome of the current playthrough.
+        /// </remarks>
+        public event Action<GameResult> OnGameOver;
 
         private void Awake()
         {
@@ -152,7 +165,7 @@ namespace Game
                     currentLives = 0;
 
                     // Move into endgame.
-                    print("Game Over!");
+                    OnGameOver?.Invoke(GameResult.OutOfLives);
                 }
                 // Otherwise, respawn the player.
                 else
@@ -195,7 +208,8 @@ namespace Game
                 // Check if the player has won.
                 if (isFinalLevel && spawnedFish.Count <= 0)
                 {
-                    print("Game Over! You won!");
+                    OnGameOver?.Invoke(GameResult.Win);
+                    player.Disable();
                 }
             }
         }
