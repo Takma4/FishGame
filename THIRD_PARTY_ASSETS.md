@@ -23,3 +23,15 @@
 - Author: Kenney
 - Source: [Kenney's website](https://kenney.nl/assets/ui-pack-adventure)
 - License: [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## Sniglet Font
+
+- Author: [Haley Fiege](https://fonts.google.com/?query=Haley+Fiege)
+- Source: [Google Fonts](https://fonts.google.com/specimen/Sniglet)
+- License: [OFL](https://fonts.google.com/specimen/Sniglet/license?preview.script=Latn)
+
+## Mountains of Christmas Font
+
+- Author: [Tart Workshop](https://fonts.google.com/?query=Tart+Workshop)
+- Source: [Google Fonts](https://fonts.google.com/specimen/Mountains+of+Christmas)
+- License: [Apache License](https://fonts.google.com/specimen/Mountains+of+Christmas/license?preview.script=Latn)
