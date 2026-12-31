@@ -2669,6 +2669,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bb5410c87288467499473b81fb6ac536, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Pickups.PointsPickup
+  rigidbody: {fileID: 1144357504}
+  moveSpeed: 1
   points: 50
 --- !u!50 &1144357504
 Rigidbody2D:
