@@ -122,10 +122,7 @@ namespace FishSystems
         {
             if (consumable.GetEaten(this))
             {
-                currentPoints += consumable.GetPoints();
-                CheckLevelUp();
-
-                OnPointsChanged?.Invoke(currentPoints);
+                AwardPoints(consumable.GetPoints());
             }
         }
 
@@ -176,6 +173,23 @@ namespace FishSystems
         public int GetPoints()
         {
             return points;
+        }
+
+
+        /// <summary>
+        /// Awards this fish <paramref name="points"/> and levels up if needed.
+        /// Also invokes the <see cref="OnPointsChanged"/> event.
+        /// </summary>
+        /// <param name="points">The points to add.</param>
+        public void AwardPoints(int points)
+        {
+            // Invalid points, skip.
+            if (points <= 0) return;
+
+            currentPoints += points;
+            CheckLevelUp();
+
+            OnPointsChanged?.Invoke(currentPoints);
         }
 
         /// <summary>
