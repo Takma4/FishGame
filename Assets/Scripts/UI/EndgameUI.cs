@@ -1,8 +1,8 @@
 using Game;
 using PrimeTween;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -24,6 +24,8 @@ namespace UI
         [SerializeField] private Button restartButton;
         [SerializeField] private Button exitButton;
 
+        private RestrictInterfaceSelection restrictor;
+
         private void Awake()
         {
             AddButtonCallbacks();
@@ -32,6 +34,10 @@ namespace UI
             menu.alpha = 0f;
             menu.blocksRaycasts = false;
             menu.interactable = false;
+
+            // Create a new instance. We will use it to restrict the UI selection
+            // when the game is over.
+            restrictor = new();
         }
 
         private void OnEnable()
@@ -44,6 +50,13 @@ namespace UI
         {
             // Unsubscribe from events.
             gameManager.OnGameOver -= OnGameOver;
+        }
+
+        private void Update()
+        {
+            // Enforce any active constraint. Safe to call
+            // even when we haven't started any restriction.
+            restrictor.CheckConstraint();
         }
 
         private void AddButtonCallbacks()
@@ -79,7 +92,9 @@ namespace UI
             {
                 menu.interactable = true;
 
-                EventSystem.current.SetSelectedGameObject(restartButton.gameObject);
+                // Restrict UI selection to the menu buttons.
+                restrictor.StartRestricting(new List<GameObject>() { restartButton.gameObject, exitButton.gameObject },
+                    restartButton.gameObject);
             });
 
             if (result == GameResult.Win) gameResultText.SetText("You Won!");
