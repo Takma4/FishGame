@@ -17,3 +17,9 @@
 - Author: Kenney
 - Source: [Kenney's website](https://kenney.nl/assets/particle-pack)
 - License: [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## Kenney UI Pack - Adventure
+
+- Author: Kenney
+- Source: [Kenney's website](https://kenney.nl/assets/ui-pack-adventure)
+- License: [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
