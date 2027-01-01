@@ -2081,6 +2081,57 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 948218874}
   m_CullTransparentMesh: 1
+--- !u!1 &971515636
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 971515637}
+  - component: {fileID: 971515638}
+  m_Layer: 0
+  m_Name: Bite Sound Effects Manager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &971515637
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 971515636}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1964306854}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &971515638
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 971515636}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1ffdafdc0a965c43b35986b7ca8f9b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Audio.BiteSoundEffectsManager
+  biteSoundEffects:
+  - {fileID: 8300000, guid: d016514899f78ff4abc638e78f03c1f7, type: 3}
+  - {fileID: 8300000, guid: 3d2485dd9d85b53489c3b617340e610c, type: 3}
+  - {fileID: 8300000, guid: f97c5722906a4dc49bc08a6551e13c80, type: 3}
+  playerFish: {fileID: 1431783427}
+  biteVolumeRange: {x: 0.1, y: 0.3}
+  bitePitchRange: {x: 0.8, y: 1.2}
 --- !u!1 &1025167904
 GameObject:
   m_ObjectHideFlags: 0
@@ -6175,6 +6226,7 @@ Transform:
   - {fileID: 1880637658}
   - {fileID: 1115547233}
   - {fileID: 1246802766}
+  - {fileID: 971515637}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2025000036
