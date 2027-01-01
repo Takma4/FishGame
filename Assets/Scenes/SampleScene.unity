@@ -1743,7 +1743,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -425616635
   m_SortingLayer: 1
-  m_SortingOrder: 1
+  m_SortingOrder: 20
   m_MaskInteraction: 0
   m_Sprite: {fileID: 313197043936953237, guid: 94cae3ef02b6f7c41935cbee22054317, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -2457,7 +2457,6 @@ MonoBehaviour:
     minX: -8
     maxX: 8
     height: -7
-    maxPerMinute: 3
     spawnInterval: 10
   respawnDelay: 1.3
   startingLives: 3
