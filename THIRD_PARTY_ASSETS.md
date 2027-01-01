@@ -35,3 +35,24 @@
 - Author: [Tart Workshop](https://fonts.google.com/?query=Tart+Workshop)
 - Source: [Google Fonts](https://fonts.google.com/specimen/Mountains+of+Christmas)
 - License: [Apache License](https://fonts.google.com/specimen/Mountains+of+Christmas/license?preview.script=Latn)
+
+## carrotnom
+
+- Author: [freesound_community](https://pixabay.com/users/freesound_community-46691455/)
+- Source: [Pixabay](https://pixabay.com/sound-effects/people-carrotnom-92106/)
+- License: [Pixabay License](https://pixabay.com/service/license-summary/)
+- Modifications: Renamed downloaded file from "freesound_community-carrotnom-92106.mp3" to "Crunch01.mp3"
+
+## Plastic Crunch
+
+- Author: [freesound_community](https://pixabay.com/users/freesound_community-46691455/)
+- Source: [Pixabay](https://pixabay.com/sound-effects/film-special-effects-plastic-crunch-83779/)
+- License: [Pixabay License](https://pixabay.com/service/license-summary/)
+- Modifications: Renamed downloaded file from "freesound_community-plastic-crunch-83779.mp3" to "Crunch02.mp3"
+
+## Eating sound effect
+
+- Author: [freesound_community](https://pixabay.com/users/freesound_community-46691455/)
+- Source: [Pixabay](https://pixabay.com/sound-effects/people-eating-sound-effect-36186/)
+- License: [Pixabay License](https://pixabay.com/service/license-summary/)
+- Modifications: Renamed downloaded file from "freesound_community-eating-sound-effect-36186.mp3" to "Crunch03.mp3"
