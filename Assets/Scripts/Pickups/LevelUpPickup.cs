@@ -22,11 +22,13 @@ namespace Pickups
             // Unsuccessful attempt.
             if (!isPlayer) return false;
 
-            // Order the prey fish to consume this pickup and then disable it and level up the prey fish.
+            // Order the prey fish to consume this pickup and then destroy it and level up the prey fish.
             other.ConsumeObject(gameObject, () =>
             {
                 other.LevelUp();
-                gameObject.SetActive(false);
+
+                // Destroy this instance.
+                DestroySelf();
             });
 
             // Set the flag to disallow any other predators from getting this pickup.

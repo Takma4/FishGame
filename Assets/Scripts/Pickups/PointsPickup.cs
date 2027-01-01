@@ -22,8 +22,8 @@ namespace Pickups
                     // Since we've established that 'other' belongs to the player, award the fish points.
                     other.AwardPoints(points);
 
-                    // Disable this game object.
-                    gameObject.SetActive(false);
+                    // Destroy this instance.
+                    DestroySelf();
                 });
 
 

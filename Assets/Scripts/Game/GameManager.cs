@@ -25,6 +25,9 @@ namespace Game
         [Header("Fish Spawning")]
         [SerializeField] private FishSpawner fishSpawner;
 
+        [Header("Pickup Spawning")]
+        [SerializeField] private PickupSpawner pickupSpawner;
+
         [Header("Player")]
         [SerializeField] private float respawnDelay = 1.3f;
         [SerializeField] private int startingLives = 3;
@@ -97,7 +100,7 @@ namespace Game
 
         private void Update()
         {
-            TickSpawnTimer();
+            TickSpawnTimers();
         }
 
         /// <summary>
@@ -173,11 +176,13 @@ namespace Game
         }
 
         /// <summary>
-        /// Updates the <see cref="fishSpawner"/> which will spawn fish based on its interval.
+        /// Updates the <see cref="fishSpawner"/> and <see cref="pickupSpawner"/> which will spawn
+        /// fish and pickups based on their intervals.
         /// </summary>
-        private void TickSpawnTimer()
+        private void TickSpawnTimers()
         {
             fishSpawner.Tick(Time.deltaTime);
+            pickupSpawner.Tick(Time.deltaTime);
         }
     }
 }

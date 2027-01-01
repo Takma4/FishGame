@@ -1,4 +1,5 @@
 using FishSystems;
+using Game;
 using Interfaces;
 using UnityEngine;
 
@@ -13,6 +14,11 @@ namespace Pickups
         [Tooltip("Set to null (empty) if you wish for this pickup to not move.")]
         [SerializeField] private Rigidbody2D rigidbody;
         [SerializeField] private float moveSpeed = 1f;
+        [Tooltip("This pickup will get destroyed if its Y position goes above this value.")]
+        [SerializeField] private float destroyPosition = 7f;
+
+        private PickupSpawner pickupSpawner;
+        private bool isBeingDestroyed = false;
 
         protected bool isBeingEaten = false;
 
@@ -27,6 +33,14 @@ namespace Pickups
             Vector2 currentPosition = rigidbody.position;
 
             rigidbody.MovePosition(currentPosition + movementVector);
+        }
+
+        private void Update()
+        {
+            if (!isBeingDestroyed && (rigidbody.position.y > destroyPosition))
+            {
+                DestroySelf();
+            }
         }
 
         /// <summary>
@@ -54,6 +68,33 @@ namespace Pickups
         protected void MarkAsEaten()
         {
             isBeingEaten = true;
+        }
+
+        /// <summary>
+        /// Informs the assigned <see cref="pickupSpawner"/> to destroy this pickup instance.
+        /// Child classes of <see cref="PickupBase"/> should call this method on their 
+        /// <see cref="GetEaten(Fish)"/> method, when that returns true. If there is no <see cref="pickupSpawner"/>,
+        /// this method will just disable the game object.
+        /// </summary>
+        protected void DestroySelf()
+        {
+            if (pickupSpawner == null)
+            {
+                gameObject.SetActive(false);
+                return;
+            }
+
+            pickupSpawner.DestroyPickup(this);
+            isBeingDestroyed = true;
+        }
+
+        /// <summary>
+        /// Update the reference for the <see cref="pickupSpawner"/>.
+        /// </summary>
+        /// <param name="pickupSpawner">The reference to assign.</param>
+        public void SetPickupSpawnerReference(PickupSpawner pickupSpawner)
+        {
+            this.pickupSpawner = pickupSpawner;
         }
     }
 }
