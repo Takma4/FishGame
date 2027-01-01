@@ -39,6 +39,7 @@ namespace Game
         private int currentLives = 0;
         private int playerScaleLevel;
         private bool isFinalLevel = false;
+        private bool isGameOver = false;
         
         private Fish playerFish;
 
@@ -139,6 +140,7 @@ namespace Game
 
                     // Move into endgame.
                     OnGameOver?.Invoke(GameResult.OutOfLives);
+                    isGameOver = true;
                 }
                 // Otherwise, respawn the player.
                 else
@@ -171,16 +173,21 @@ namespace Game
                 {
                     OnGameOver?.Invoke(GameResult.Win);
                     player.Disable();
+
+                    isGameOver = true;
                 }
             }
         }
 
         /// <summary>
         /// Updates the <see cref="fishSpawner"/> and <see cref="pickupSpawner"/> which will spawn
-        /// fish and pickups based on their intervals.
+        /// fish and pickups based on their intervals. This action will be skipped if the game has ended.
         /// </summary>
         private void TickSpawnTimers()
         {
+            // Don't tick any timers if the game is over.
+            if (isGameOver) return;
+
             fishSpawner.Tick(Time.deltaTime);
             pickupSpawner.Tick(Time.deltaTime);
         }
